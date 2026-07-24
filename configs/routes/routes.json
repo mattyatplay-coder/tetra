@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0.0",
+  "router_type": "scorecard_backed_static_router",
+  "not_sakana_fugu_runtime": true,
+  "routes": [
+    {
+      "task_class": "ltx_ingredients_feature_slice",
+      "model": "gpt-5.5",
+      "launcher_profile": "gpt-5.5",
+      "required_skills": ["research", "comfy-port", "plan", "plan-review", "execute", "code-review", "bughunt-ui", "feature-doc"],
+      "required_artifacts": ["gate-completion", "warning-ledger"],
+      "status": "route_health_required"
+    },
+    {
+      "task_class": "default_scoped_coding",
+      "model": "gpt-5.5",
+      "launcher_profile": "gpt-5.5",
+      "required_skills": ["plan", "execute", "code-review", "teach"],
+      "required_artifacts": ["gate-completion"],
+      "status": "route_health_required"
+    },
+    {
+      "task_class": "autonomous_full_stack",
+      "model": "gpt-5.5",
+      "launcher_profile": "gpt-5.5",
+      "required_skills": ["research", "plan", "execute", "code-review", "bughunt-ui", "feature-doc"],
+      "required_artifacts": ["gate-completion", "warning-ledger"],
+      "status": "route_health_required"
+    },
+    {
+      "task_class": "architecture_or_deep_review",
+      "model": "gpt-5.5",
+      "launcher_profile": "gpt-5.5",
+      "required_skills": ["research", "plan-review", "code-review"],
+      "required_artifacts": ["gate-completion"],
+      "status": "route_health_required"
+    },
+    {
+      "task_class": "default_scoped_coding",
+      "model": "qwen3-coder-30b",
+      "launcher_profile": "qwen",
+      "required_skills": ["plan", "execute", "code-review", "teach"],
+      "required_artifacts": ["gate-completion"],
+      "status": "route_health_required"
+    },
+    {
+      "task_class": "sonnet_scoped_coding",
+      "model": "claude-sonnet",
+      "launcher_profile": "sonnet",
+      "required_skills": ["plan", "execute", "code-review", "teach"],
+      "required_artifacts": ["gate-completion"],
+      "status": "route_health_required"
+    },
+    {
+      "task_class": "architecture_or_deep_review",
+      "model": "glm-5.2",
+      "launcher_profile": "glm",
+      "required_skills": ["plan-review", "gauntlet"],
+      "required_artifacts": ["gate-completion"],
+      "status": "route_health_required"
+    },
+    {
+      "task_class": "triage_summary_small_review",
+      "model": "nemotron-3-ultra",
+      "launcher_profile": "nemotron",
+      "required_skills": ["diagnose", "code-review"],
+      "required_artifacts": ["gate-completion"],
+      "status": "route_health_required"
+    },
+    {
+      "task_class": "repo_housekeeping_minimality_okf",
+      "model": "gemma-fable5-q6",
+      "launcher_profile": "gemma",
+      "required_skills": ["teach"],
+      "required_artifacts": ["gate-completion"],
+      "status": "bounded_local_lane"
+    },
+    {
+      "task_class": "component_style_scaffolded_browser",
+      "model": "gemma-fable5-q6",
+      "launcher_profile": "gemma",
+      "required_skills": ["teach"],
+      "required_artifacts": ["browser-validation", "gate-completion"],
+      "status": "bounded_local_lane"
+    },
+    {
+      "task_class": "browser_ui_control_scaffolded",
+      "model": "gemma-fable5-q6",
+      "launcher_profile": "gemma",
+      "required_skills": ["teach"],
+      "required_artifacts": ["browser-validation", "gate-completion"],
+      "status": "bounded_local_lane"
+    },
+    {
+      "task_class": "focused_regression_test",
+      "model": "ornith-1.0-9b-q6",
+      "launcher_profile": "ornith",
+      "required_skills": ["tdd", "code-review", "teach"],
+      "required_artifacts": ["gate-completion"],
+      "status": "bounded_local_lane"
+    },
+    {
+      "task_class": "tiny_mechanical",
+      "model": "gemma-fable5-q6",
+      "launcher_profile": "gemma",
+      "required_skills": ["teach"],
+      "required_artifacts": ["gate-completion"],
+      "status": "bounded_local_lane"
+    },
+    {
+      "task_class": "tiny_mechanical",
+      "model": "ornith-1.0-9b-q6",
+      "launcher_profile": "ornith",
+      "required_skills": ["teach"],
+      "required_artifacts": ["gate-completion"],
+      "status": "bounded_local_lane"
+    },
+    {
+      "task_class": "medium_mechanical",
+      "model": "qwen2.5-14b-instruct",
+      "launcher_profile": "qwen",
+      "required_skills": ["teach"],
+      "required_artifacts": ["gate-completion"],
+      "status": "bounded_local_lane"
+    },
+    {
+      "task_class": "real_model_registry_edit",
+      "model": "ornith-1.0-9b-q6",
+      "launcher_profile": "ornith",
+      "required_skills": ["plan", "execute", "code-review", "teach"],
+      "required_artifacts": ["gate-completion"],
+      "status": "bounded_exact_edit_lane"
+    },
+    {
+      "task_class": "simple_backend_api_change",
+      "model": "ornith-1.0-9b-q6",
+      "launcher_profile": "ornith",
+      "required_skills": ["plan", "execute", "tdd", "teach"],
+      "required_artifacts": ["python-node-seam-proof", "gate-completion"],
+      "status": "bounded_backend_utility_lane"
+    },
+    {
+      "task_class": "autonomous_full_stack",
+      "model": "qwen3-coder-30b",
+      "launcher_profile": "qwen",
+      "required_skills": ["plan", "execute", "gauntlet", "code-review", "teach"],
+      "required_artifacts": ["browser-validation", "warning-ledger", "gate-completion"],
+      "status": "never_delegate_to_local_subagent_without_new_evidence"
+    }
+  ],
+  "global_gates": [
+    "task packet required before edits",
+    "allowed_files must be exact and non-empty",
+    "route proof required before model use",
+    "local subagents cannot inspect or mutate outside allowed_files",
+    "finish_reason=length rejected before writes",
+    "validation output beats model self-report",
+    "Teach artifact required after verified reviewed work"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fugufable5.local/workflow/artifact-schemas/warning-ledger.schema.json",
+  "title": "FuguFable5 Warning Ledger Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "status",
+    "generated_at",
+    "scope",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "artifact_type": {
+      "type": "string",
+      "const": "warning-ledger"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["PASS", "FAIL", "BLOCKED", "PARTIAL"]
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["session", "artifact_path", "contained_harness"],
+      "properties": {
+        "session": { "type": "string", "minLength": 1 },
+        "artifact_path": { "type": "string", "minLength": 1 },
+        "contained_harness": { "type": "boolean" }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "source",
+          "message",
+          "classification",
+          "evidence",
+          "owner",
+          "status"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "source": {
+            "type": "string",
+            "enum": ["build", "runtime", "browser", "audit", "dependency", "review", "test", "other"]
+          },
+          "message": { "type": "string", "minLength": 1 },
+          "classification": {
+            "type": "string",
+            "enum": ["blocker", "accepted_caveat", "deferred_issue"]
+          },
+          "evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path_or_command", "excerpt"],
+            "properties": {
+              "path_or_command": { "type": "string", "minLength": 1 },
+              "excerpt": { "type": "string", "minLength": 1 },
+              "line": { "type": ["integer", "null"], "minimum": 1 }
+            }
+          },
+          "owner": { "type": "string", "minLength": 1 },
+          "status": {
+            "type": "string",
+            "enum": ["open", "fixed", "accepted", "deferred", "blocked"]
+          },
+          "next_action": { "type": "string" },
+          "accepted_reason": { "type": "string" },
+          "target_followup": { "type": "string" }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "blocker": { "type": "integer", "minimum": 0 },
+        "accepted_caveat": { "type": "integer", "minimum": 0 },
+        "deferred_issue": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

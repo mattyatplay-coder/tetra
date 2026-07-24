@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "fugufable5": {
+      "command": "/bin/zsh",
+      "args": [
+        "-lc",
+        "cd /Users/you/Claude_Fable_5/FuguFable5 && exec ./ff5 mcp-server"
+      ],
+      "env": {
+        "FF5_MCP_ALLOW_LIVE": "0",
+        "FF5_MCP_MAX_BUDGET_USD": "2",
+        "FF5_MCP_ALLOWED_TARGET_ROOTS": "/Users/you/AgentOS,/Users/you/Claude_Fable_5/FuguFable5",
+        "FF5_MCP_ALLOWED_EVIDENCE_ROOTS": "/tmp,/private/tmp,/Users/you/Claude_Fable_5/FuguFable5/tmp"
+      }
+    }
+  }
+}

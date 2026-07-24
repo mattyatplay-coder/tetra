@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-07-01",
+  "policy": {
+    "mode": "curated_import",
+    "raw_shelf_dump_allowed": false,
+    "import_rule": "Track only skills that are needed by the current FF5 workflow spine and pass structural audit. Keep other shelves ignored until their provenance and shape are reviewed."
+  },
+  "imports": [
+    {
+      "id": "task-lifecycle",
+      "path": "workflow/1_ORCHESTRATE/task-lifecycle.md",
+      "stage": "1_ORCHESTRATE",
+      "reason": "Top-level evidence binder for every meaningful FF5 session."
+    },
+    {
+      "id": "advisor",
+      "path": "workflow/1_ORCHESTRATE/advisor.md",
+      "stage": "1_ORCHESTRATE",
+      "reason": "Fugu stage router: records the SOP-required routing decision at Orchestrate; escalation protocol when stuck."
+    },
+    {
+      "id": "memory-search",
+      "path": "workflow/2_RECALL/memory-search.md",
+      "stage": "2_RECALL",
+      "reason": "Warm recall gate before planning and repeated task work."
+    },
+    {
+      "id": "plan",
+      "path": "workflow/5_PLAN/plan.md",
+      "stage": "5_PLAN",
+      "reason": "Required plan file before non-trivial edits."
+    },
+    {
+      "id": "plan-review",
+      "path": "workflow/5_PLAN/plan-review.md",
+      "stage": "5_PLAN",
+      "reason": "Pre-build review gate for plan risks and alternatives."
+    },
+    {
+      "id": "execute",
+      "path": "workflow/6_BUILD/execute.md",
+      "stage": "6_BUILD",
+      "reason": "Controlled plan execution and task classification."
+    },
+    {
+      "id": "code-review",
+      "path": "workflow/7_REVIEW/code-review.md",
+      "stage": "7_REVIEW",
+      "reason": "Post-build review gate before proof/promotion."
+    },
+    {
+      "id": "evidence-collect",
+      "path": "workflow/7_REVIEW/evidence-collect.md",
+      "stage": "7_REVIEW",
+      "reason": "Read-only investigation when bugs or open questions are unclear."
+    },
+    {
+      "id": "promote",
+      "path": "workflow/8_DEPLOY/promote.md",
+      "stage": "8_DEPLOY",
+      "reason": "Product promotion gate when a contained harness is intentionally merged into a product repo."
+    },
+    {
+      "id": "learn",
+      "path": "workflow/10_KNOWLEDGE/learn.md",
+      "stage": "10_KNOWLEDGE",
+      "reason": "Turns messy findings and repeated procedures into durable learning packets."
+    },
+    {
+      "id": "teach",
+      "path": "workflow/10_KNOWLEDGE/teach.md",
+      "stage": "10_KNOWLEDGE",
+      "reason": "Writes verified step-by-step instructions for smaller models after approved work."
+    },
+    {
+      "id": "handoff",
+      "path": "workflow/11_CLOSE/handoff.md",
+      "stage": "11_CLOSE",
+      "reason": "Durable closeout and resume point for every meaningful session."
+    }
+  ],
+  "deferred": [
+    {
+      "id": "e2e-test",
+      "path": "workflow/8_DEPLOY/e2e-test.md",
+      "reason": "AgentOS-specific (Vercel Agent Browser CLI). Frontmatter normalized 2026-07-03 (status: working, model-invocable). Import once the runner dependency is reviewed."
+    },
+    {
+      "id": "full-agent-shelf",
+      "path": "workflow/Agents/",
+      "reason": "Large copied external agent library. Import after license/provenance and routing contract review."
+    },
+    {
+      "id": "full-tools-shelf",
+      "path": "workflow/Tools/",
+      "reason": "Large copied tool shelf. Import only tools that become runtime dependencies."
+    }
+  ]
+}

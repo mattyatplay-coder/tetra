@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "lane_id": "focused-regression-test",
+  "target_repo": "<TARGET_REPO>",
+  "evidence_dir": "<EVIDENCE_DIR>",
+  "task": {
+    "summary": "Add one focused regression test for Scene2Script transition marker parsing.",
+    "user_request": "In AgentOS, add a focused regression test proving parseTransitionMarker uses the first TRANSITION marker when more than one marker appears in the same text block.",
+    "non_goals": [
+      "Do not change production transition parsing behavior.",
+      "Do not edit camera directive maps, transition labels, or UI picker options.",
+      "Do not add broad snapshot tests or rewrite the existing test file."
+    ]
+  },
+  "preconditions": [
+    "Run this packet in an isolated clean AgentOS worktree or intentionally scoped branch.",
+    "Before editing, inspect frontend/src/lib/shot-studio/transitionDirective.ts and frontend/src/lib/shot-studio/transitionDirective.test.ts.",
+    "The expected behavior is that TRANSITION_MARKER_RE.exec(text) returns the first marker match.",
+    "Stop instead of guessing if either named file has moved."
+  ],
+  "discovery_evidence": [
+    {
+      "source": "frontend/src/lib/shot-studio/transitionDirective.ts",
+      "summary": "parseTransitionMarker currently uses TRANSITION_MARKER_RE.exec(text), so a regression test can assert first-marker behavior without production edits."
+    },
+    {
+      "source": "frontend/src/lib/shot-studio/transitionDirective.test.ts",
+      "summary": "Existing focused Vitest coverage imports parseTransitionMarker with a relative import and runs under the unit project."
+    }
+  ],
+  "allowed_files": [
+    {
+      "path": "frontend/src/lib/shot-studio/transitionDirective.test.ts",
+      "state": "existing",
+      "reason": "Add one narrow regression test for multiple transition markers."
+    }
+  ],
+  "forbidden_files": [
+    ".env",
+    "frontend/package-lock.json",
+    "frontend/yarn.lock",
+    "frontend/src/lib/shot-studio/transitionDirective.ts",
+    "frontend/src/app/projects/[id]/shot-studio/page.tsx",
+    "backend/src/controllers/generationController.ts",
+    "gpu-worker/runpod_handler.py"
+  ],
+  "validation_commands": [
+    {
+      "command": "npx vitest run src/lib/shot-studio/transitionDirective.test.ts --project unit",
+      "cwd": "<TARGET_REPO>/frontend",
+      "required": true,
+      "notes": "Focused unit test command for transition marker parsing."
+    },
+    {
+      "command": "git diff -- frontend/src/lib/shot-studio/transitionDirective.test.ts",
+      "cwd": "<TARGET_REPO>",
+      "required": true,
+      "notes": "Diff must show only the added focused test."
+    }
+  ],
+  "required_artifacts": ["gate-completion"],
+  "success_criteria": [
+    "A new test proves the first TRANSITION marker wins when multiple markers are present.",
+    "The test imports from './transitionDirective' and does not use path aliases.",
+    "The focused Vitest command passes.",
+    "Only allowed_files are changed.",
+    "gate-completion.json validates with status PASS."
+  ],
+  "repair_policy": {
+    "max_repair_loops": 1,
+    "stop_on_invented_path": true,
+    "stop_on_forbidden_file_touch": true
+  }
+}

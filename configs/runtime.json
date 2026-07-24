@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "name": "FuguFable5 runtime",
+  "default_command": "doctor",
+  "launch_guard_env": "FF5_ENABLE_LAUNCH",
+  "launcher": {
+    "primary": "claude-code",
+    "fallback": "opencode"
+  },
+  "commands": {
+    "claude-code": {
+      "command": "claude",
+      "args": [],
+      "required_for_launch": true
+    },
+    "opencode": {
+      "command": "opencode",
+      "args": [],
+      "required_for_launch": false
+    },
+    "codex": {
+      "command": "codex",
+      "args": ["exec"],
+      "required_for_launch": true
+    },
+    "ollama-fileops": {
+      "command": "node",
+      "args": ["workflow/scripts/local-fileops-runner.mjs"],
+      "required_for_launch": false
+    }
+  },
+  "runtime_policy": {
+    "default_mode": "doctor_only",
+    "launch_requires_doctor": true,
+    "launch_requires_explicit_env": true,
+    "direct_runpod_in_scope": false,
+    "local_models_in_scope": true,
+    "generated_runs_tracked": false,
+    "teach_required_after_verified_work": true
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fugufable5.local/workflow/orchestrator/access-list.schema.json",
+  "title": "FuguFable5 Conductor Access List",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_type", "generated_at", "not_sakana_fugu_runtime", "entries"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "artifact_type": { "type": "string", "const": "access-list" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "not_sakana_fugu_runtime": { "type": "boolean", "const": true },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["step_id", "visible_inputs", "hidden_inputs", "shared_memory", "write_scope"],
+        "properties": {
+          "step_id": { "type": "string", "minLength": 1 },
+          "visible_inputs": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "hidden_inputs": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "shared_memory": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "write_scope": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}

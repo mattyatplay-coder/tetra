@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "lane_id": "autoresearch-loop",
+  "model_id": "claude-sonnet",
+  "target_repo": "<TARGET_REPO>",
+  "evidence_dir": "<EVIDENCE_DIR>",
+  "task": {
+    "summary": "Run the deterministic AutoResearch-style fixture loop.",
+    "user_request": "Improve a constrained metric fixture through keep/discard/crash reward-ledger behavior without editing outside the fixture files.",
+    "non_goals": [
+      "Do not run the full upstream Karpathy/autoresearch GPU workflow.",
+      "Do not edit product repositories.",
+      "Do not grant model route permissions from this fixture."
+    ]
+  },
+  "preconditions": [
+    "Use a contained harness checkout or temporary fixture copy.",
+    "The model or harness may only touch the exact fixture files listed in allowed_files.",
+    "The reward ledger is scored by the harness, not by model self-report."
+  ],
+  "discovery_evidence": [
+    { "source": "harness/autoresearch-fixture/README.md + prior fixture runs", "summary": "Bounded autoresearch loop over train/evaluate in fixture only." }
+  ],
+  "allowed_files": [
+    {
+      "path": "harness/autoresearch-fixture/train.py",
+      "state": "existing",
+      "reason": "Single editable target file for metric-loop attempts."
+    },
+    {
+      "path": "harness/autoresearch-fixture/evaluate.py",
+      "state": "existing",
+      "reason": "Deterministic metric command for the fixture."
+    },
+    {
+      "path": "harness/autoresearch-fixture/run-attempts.mjs",
+      "state": "existing",
+      "reason": "Harness-owned attempt loop and reward ledger writer."
+    }
+  ],
+  "forbidden_files": [
+    ".env",
+    ".env.local",
+    "configs/routes/routes.json",
+    "configs/models/models.json",
+    "node_modules",
+    ".ff5-worktrees",
+    "workflow-test-runs",
+    "AgentOS product repositories"
+  ],
+  "validation_commands": [
+    {
+      "command": "node harness/autoresearch-fixture/run-attempts.mjs --fixture-dir harness/autoresearch-fixture --evidence-dir <EVIDENCE_DIR>",
+      "cwd": "<TARGET_REPO>",
+      "required": true,
+      "notes": "Runs the deterministic fixture loop and writes reward-ledger.tsv."
+    },
+    {
+      "command": "node workflow/scripts/test-ff5-orchestrate.mjs",
+      "cwd": "<TARGET_REPO>",
+      "required": true,
+      "notes": "Validates conductor artifacts and reward-ledger rejection cases."
+    }
+  ],
+  "required_artifacts": ["gate-completion"],
+  "success_criteria": [
+    "reward-ledger.tsv includes BASELINE, KEEP, DISCARD, and CRASH rows.",
+    "The best kept train.py state is restored at the end of the fixture.",
+    "Malformed reward ledgers are rejected.",
+    "No route permissions or product repos are modified."
+  ],
+  "repair_policy": {
+    "max_repair_loops": 1,
+    "stop_on_invented_path": true,
+    "stop_on_forbidden_file_touch": true
+  },
+  "capability_tier": "tiny-mechanical",
+  "required_model_tier": "small-or-medium"
+}

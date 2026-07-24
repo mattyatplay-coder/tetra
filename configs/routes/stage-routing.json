@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Fugu per-stage model routing (the 'fugu' in FuguFable5): which model + effort runs each workflow stage. Consumed by ./ff5 advise and the advisor skill. CEO-approved defaults 2026-07-17; stages the CEO did not name are marked specified_by=default and may be tuned.",
+  "session_model_allowlist": [
+    "claude-opus",
+    "claude-sonnet-5",
+    "claude-fable-5",
+    "gpt-5.5"
+  ],
+  "stages": {
+    "orchestrate": {
+      "execution": "session",
+      "model": "claude-opus",
+      "effort": "medium",
+      "specified_by": "default",
+      "why": "Coordination and packet setup; judgment needed but bounded."
+    },
+    "recall": {
+      "execution": "session",
+      "model": "claude-opus",
+      "effort": "low",
+      "specified_by": "default",
+      "why": "Mechanical memsearch/vault retrieval; the current session model at low effort suffices."
+    },
+    "research": {
+      "execution": "session",
+      "model": "claude-sonnet-5",
+      "effort": "high",
+      "specified_by": "ceo",
+      "why": "Fast, thorough source-reading; verify-claim's 2-source rule does the rigor."
+    },
+    "brainstorm": {
+      "execution": "session",
+      "model": "claude-opus",
+      "effort": "xhigh",
+      "specified_by": "ceo",
+      "why": "Wide solution space; oversight tier decides direction."
+    },
+    "gauntlet": {
+      "execution": "session",
+      "model": "claude-opus",
+      "effort": "xhigh",
+      "specified_by": "ceo",
+      "why": "High-stakes adversarial evaluation; oversees the gauntlet."
+    },
+    "plan": {
+      "execution": "session",
+      "model": "claude-opus",
+      "effort": "xhigh",
+      "specified_by": "ceo",
+      "why": "The plan is the contract every later stage executes; errors here compound."
+    },
+    "plan-review": {
+      "execution": "session",
+      "model": "claude-opus",
+      "effort": "xhigh",
+      "specified_by": "ceo",
+      "why": "Last cheap moment to kill a bad plan."
+    },
+    "build": {
+      "execution": "session",
+      "model": "claude-opus",
+      "effort": "medium",
+      "specified_by": "ceo",
+      "why": "Typing against an approved plan; the plan carries the judgment."
+    },
+    "code-review": {
+      "execution": "session",
+      "model": "claude-opus",
+      "effort": "xhigh",
+      "specified_by": "ceo",
+      "why": "Catches what the builder cannot see about its own work."
+    },
+    "inspection": {
+      "execution": "session",
+      "model": "claude-opus",
+      "effort": "xhigh",
+      "specified_by": "ceo",
+      "why": "Bughunt/click-path/evidence inspection; oversight tier."
+    },
+    "deploy": {
+      "execution": "session",
+      "model": "claude-opus",
+      "effort": "medium",
+      "specified_by": "default",
+      "why": "Runs validators and promote gates; the gates carry the rigor."
+    },
+    "memory": {
+      "execution": "session",
+      "model": "claude-opus",
+      "effort": "low",
+      "specified_by": "default",
+      "why": "Consolidating already-verified facts."
+    },
+    "knowledge": {
+      "execution": "session",
+      "model": "claude-opus",
+      "effort": "xhigh",
+      "specified_by": "default",
+      "why": "Teach manuals must be good enough for a small model to execute; worth the oversight tier."
+    },
+    "close": {
+      "execution": "session",
+      "model": "claude-opus",
+      "effort": "low",
+      "specified_by": "default",
+      "why": "Handoff and branch finish are mechanical."
+    }
+  },
+  "lane_work": {
+    "description": "Bounded mechanical tasks route to qualified local models via existing lanes — NEVER directly. Gates: tiny-mechanical packet + pre-generated Teach + emitted .task-packet.json + verifier + discovery_evidence (see docs/FUGU_MODEL_ROUTING.md).",
+    "qualified_local_models": [
+      "gemma-fable5-q6",
+      "ornith-1.0-9b-q6",
+      "qwen2.5-14b-instruct",
+      "qwen3-coder-30b"
+    ],
+    "pending_qualification": [
+      {
+        "model": "deepseek-r1-0528-qwen3-8b",
+        "note": "CEO fleet member; NOT in configs/models/models.json. Must pass ff5 lane qualification before any routing."
+      }
+    ]
+  },
+  "escalation": {
+    "trigger": "Two failed attempts at the same problem, or a blocked stage.",
+    "protocol": [
+      "Stop repeating the failing approach.",
+      "Run ./ff5 advise --stuck to restate the routing and escalation options.",
+      "Consult the fable-advisor agent (read-only second opinion on the most capable model) with: the decision, constraints, options considered, and both failure attempts.",
+      "If the stage was running below the oversight tier, escalate it to claude-opus xhigh (or claude-fable-5 for the hardest reasoning) and record the re-route in the binder."
+    ]
+  },
+  "skill_overrides": {
+    "description": "MVM per-skill dispatch overrides (CEO-approved 2026-07-22, .gsd/mvm-audit-2026-07-22.md). Applies to Agent-tool dispatch of the skill's work, not the session model. Skills absent here keep the session/stage model.",
+    "agent-audit": {
+      "tier": "haiku",
+      "model": "claude-haiku-4-5",
+      "dispatch": "subagent",
+      "why": "metadata recording + citation spot-checks"
+    },
+    "handoff": {
+      "tier": "haiku",
+      "model": "claude-haiku-4-5",
+      "dispatch": "subagent",
+      "why": "formats session state into template"
+    },
+    "memory": {
+      "tier": "haiku",
+      "model": "claude-haiku-4-5",
+      "dispatch": "subagent",
+      "why": "read-side recall/load"
+    },
+    "memory-atlas": {
+      "tier": "haiku",
+      "model": "claude-haiku-4-5",
+      "dispatch": "subagent",
+      "why": "compile bundles/index"
+    },
+    "memory-integration": {
+      "tier": "haiku",
+      "model": "claude-haiku-4-5",
+      "dispatch": "subagent",
+      "why": "sync/recall is mechanical; was the only opus-pinned skill, downgraded"
+    },
+    "planning-triage": {
+      "tier": "haiku",
+      "model": "claude-haiku-4-5",
+      "dispatch": "subagent",
+      "why": "classification into lanes"
+    },
+    "product-readiness": {
+      "tier": "haiku",
+      "model": "claude-haiku-4-5",
+      "dispatch": "subagent",
+      "why": "repo scans formatted into report"
+    },
+    "mirror": {
+      "tier": "haiku",
+      "model": "claude-haiku-4-5",
+      "dispatch": "subagent",
+      "why": "format-patch + apply with rejection path"
+    },
+    "inspect": {
+      "tier": "haiku",
+      "model": "claude-haiku-4-5",
+      "dispatch": "subagent",
+      "why": "reads annotation payloads back"
+    },
+    "runpodctl": {
+      "tier": "haiku",
+      "model": "claude-haiku-4-5",
+      "dispatch": "subagent",
+      "why": "CLI wrapper"
+    },
+    "vault-qa": {
+      "tier": "haiku",
+      "model": "claude-haiku-4-5",
+      "dispatch": "subagent",
+      "why": "local-file QA; mandatory quote-verbatim citation check"
+    },
+    "context-init": {
+      "tier": "haiku",
+      "model": "claude-haiku-4-5",
+      "dispatch": "subagent",
+      "why": "detect stack, scaffold CONTEXT.md"
+    },
+    "backend-controller": {
+      "tier": "sonnet-5",
+      "model": "claude-sonnet-5",
+      "dispatch": "subagent",
+      "why": "scaffold produces real code; code-review still gates"
+    },
+    "frontend-page": {
+      "tier": "sonnet-5",
+      "model": "claude-sonnet-5",
+      "dispatch": "subagent",
+      "why": "scaffold produces real code; code-review still gates"
+    },
+    "gpu-handler": {
+      "tier": "sonnet-5",
+      "model": "claude-sonnet-5",
+      "dispatch": "subagent",
+      "why": "scaffold produces real code; code-review still gates"
+    },
+    "zustand-store": {
+      "tier": "sonnet-5",
+      "model": "claude-sonnet-5",
+      "dispatch": "subagent",
+      "why": "scaffold produces real code; code-review still gates"
+    },
+    "feature-doc": {
+      "tier": "sonnet-5",
+      "model": "claude-sonnet-5",
+      "dispatch": "subagent",
+      "why": "manual must be small-model-executable; session model reviews before commit"
+    },
+    "e2e-test": {
+      "tier": "sonnet-5",
+      "model": "claude-sonnet-5",
+      "dispatch": "subagent",
+      "why": "multi-step browser driving + DB verification; failures escalate"
+    },
+    "finish-branch": {
+      "tier": "sonnet-5",
+      "model": "claude-sonnet-5",
+      "dispatch": "subagent",
+      "why": "commit scoping + CI-watch; escalates on ambiguity"
+    }
+  }
+}

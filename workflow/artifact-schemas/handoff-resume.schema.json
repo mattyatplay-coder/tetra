@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fugufable5.local/workflow/artifact-schemas/handoff-resume.schema.json",
+  "title": "FuguFable5 Handoff Resume Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "status",
+    "generated_at",
+    "interruption",
+    "checkpoint_artifacts",
+    "resume",
+    "post_resume_validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "artifact_type": {
+      "type": "string",
+      "const": "handoff-resume"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["PASS", "FAIL", "BLOCKED", "PARTIAL"]
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "interruption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "trigger", "stage", "detected_at", "summary"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "trigger": {
+          "type": "string",
+          "enum": ["context_compaction", "process_signal", "manual_pause", "external_service_failure", "unknown"]
+        },
+        "stage": { "type": "string", "minLength": 1 },
+        "detected_at": { "type": "string", "format": "date-time" },
+        "summary": { "type": "string", "minLength": 1 }
+      }
+    },
+    "checkpoint_artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["handoff_path", "state_path", "task_packet_path", "evidence_dir", "git_status"],
+      "properties": {
+        "handoff_path": { "type": "string", "minLength": 1 },
+        "state_path": { "type": "string", "minLength": 1 },
+        "task_packet_path": { "type": "string", "minLength": 1 },
+        "evidence_dir": { "type": "string", "minLength": 1 },
+        "git_status": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["command", "status", "summary"],
+          "properties": {
+            "command": { "type": "string", "minLength": 1 },
+            "status": {
+              "type": "string",
+              "enum": ["PASS", "FAIL", "BLOCKED", "NOT_RUN"]
+            },
+            "summary": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "resume": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resumed_by", "resumed_at", "loaded_artifacts", "next_action"],
+      "properties": {
+        "resumed_by": { "type": "string", "minLength": 1 },
+        "resumed_at": { "type": "string", "format": "date-time" },
+        "loaded_artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "next_action": { "type": "string", "minLength": 1 }
+      }
+    },
+    "post_resume_validation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["command", "status", "summary"],
+        "properties": {
+          "command": { "type": "string", "minLength": 1 },
+          "status": {
+            "type": "string",
+            "enum": ["PASS", "FAIL", "BLOCKED", "NOT_RUN"]
+          },
+          "summary": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fugufable5.local/harness/task-packet.schema.json",
+  "title": "FuguFable5 Golden Lane Task Packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "lane_id",
+    "target_repo",
+    "evidence_dir",
+    "task",
+    "allowed_files",
+    "forbidden_files",
+    "validation_commands",
+    "required_artifacts",
+    "success_criteria"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "lane_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_repo": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Exact target repo path for single-worktree runs, or <TARGET_REPO> / ${TARGET_REPO} when benchmark-models assigns an isolated worktree."
+    },
+    "evidence_dir": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Exact evidence directory for single-model run-lane, or <EVIDENCE_DIR> / ${EVIDENCE_DIR} when benchmark-models assigns per-model evidence directories."
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "user_request"],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "user_request": {
+          "type": "string",
+          "minLength": 1
+        },
+        "non_goals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "discovery_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "summary"],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "content_hash": {
+      "type": "string",
+      "minLength": 1,
+      "description": "sha256 of stable core (lane_id + task + allowed_files + success_criteria + capability_tier) embedded by emitter for provenance checks."
+    },
+    "allowed_files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "state"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Exact repo-relative or absolute file path. Glob patterns and directories are invalid."
+          },
+          "state": {
+            "type": "string",
+            "enum": ["existing", "new", "optional_existing"]
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "forbidden_files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "validation_commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["command", "cwd", "required"],
+        "properties": {
+          "command": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cwd": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "required_artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["browser-validation", "warning-ledger", "python-node-seam-proof", "gate-completion"]
+      }
+    },
+    "success_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "repair_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_repair_loops": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stop_on_invented_path": {
+          "type": "boolean"
+        },
+        "stop_on_forbidden_file_touch": {
+          "type": "boolean"
+        }
+      }
+    },
+    "capability_tier": {
+      "type": "string",
+      "description": "Explicit tier for model sandboxing: tiny-mechanical (9-12B safe), standard, high-stakes. Enforced by orchestrator and qualification.",
+      "enum": ["tiny-mechanical", "standard", "high-stakes"]
+    },
+    "required_model_tier": {
+      "type": "string",
+      "description": "Minimum model tier that may be assigned this packet (for routing + sandboxing)."
+    }
+  }
+}

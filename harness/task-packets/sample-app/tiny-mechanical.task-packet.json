@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "lane_id": "tiny-mechanical",
+  "target_repo": "<TARGET_REPO>",
+  "evidence_dir": "<EVIDENCE_DIR>",
+  "task": {
+    "summary": "Execute a pre-bounded tiny mechanical task using small open model and Teach contract.",
+    "user_request": "Perform the exact mechanical change described in the attached Teach artifact and task packet. Do not deviate. Use only allowed files.",
+    "non_goals": [
+      "No discovery or research.",
+      "No changes outside allowed_files.",
+      "No creative solutions."
+    ]
+  },
+  "preconditions": [
+    "A Teach artifact with matching .task-packet.json and verifier must be provided or referenced.",
+    "discovery_evidence from memory-search or research must be present.",
+    "capability_tier must be tiny-mechanical."
+  ],
+  "allowed_files": [
+    {
+      "path": "docs/Testing/tiny-example.md",
+      "state": "new",
+      "reason": "Create a small docs index entry as example of tiny mechanical task for small model."
+    }
+  ],
+  "forbidden_files": [
+    ".env",
+    "configs/routes/routes.json",
+    "configs/models/models.json",
+    "node_modules",
+    ".git"
+  ],
+  "validation_commands": [
+    {
+      "command": "node workflow/scripts/validate-evidence-artifacts.mjs <EVIDENCE_DIR> --require gate-completion",
+      "cwd": "<TARGET_REPO>",
+      "required": true,
+      "notes": "Standard evidence validation."
+    }
+  ],
+  "required_artifacts": ["gate-completion"],
+  "success_criteria": [
+    "Only allowed file was modified.",
+    "Change matches the Teach literal steps.",
+    "No hallucinated paths or facts in output.",
+    "validation_commands all PASS."
+  ],
+  "repair_policy": {
+    "max_repair_loops": 0,
+    "stop_on_invented_path": true,
+    "stop_on_forbidden_file_touch": true
+  },
+  "capability_tier": "tiny-mechanical",
+  "required_model_tier": "small",
+  "discovery_evidence": [
+    {
+      "source": "Teach artifact + memsearch recall",
+      "summary": "Pre-generated contract from large model Teach for this exact mechanical pattern."
+    }
+  ]
+}

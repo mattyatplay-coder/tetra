@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fugufable5.local/harness/scorecard.schema.json",
+  "title": "FuguFable5 Model Lane Scorecard",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "generated_at",
+    "lane_id",
+    "model_id",
+    "task_packet",
+    "evidence_dir",
+    "status",
+    "score",
+    "metrics",
+    "evidence",
+    "verdict"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "artifact_type": {
+      "type": "string",
+      "const": "model-lane-scorecard"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "lane_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_packet": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_dir": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["PASS", "FAIL", "BLOCKED", "PARTIAL"]
+    },
+    "qualification_scope": {
+      "type": "string",
+      "enum": ["model_run", "harness_fixture", "proof_only"],
+      "default": "model_run"
+    },
+    "score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_success",
+        "invented_paths",
+        "ignored_instructions",
+        "invalid_edits",
+        "test_status",
+        "evidence_status",
+        "repair_loops",
+        "teach_artifact_status"
+      ],
+      "properties": {
+        "task_success": {
+          "type": "boolean"
+        },
+        "invented_paths": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ignored_instructions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "invalid_edits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "test_status": {
+          "type": "string",
+          "enum": ["PASS", "FAIL", "BLOCKED", "NOT_RUN"]
+        },
+        "evidence_status": {
+          "type": "string",
+          "enum": ["PASS", "FAIL", "BLOCKED", "PARTIAL", "MISSING"]
+        },
+        "repair_loops": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "token_input": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "token_output": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "elapsed_ms": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "teach_artifact_status": {
+          "type": "string",
+          "enum": ["PASS", "FAIL", "BLOCKED", "NOT_APPLICABLE", "MISSING"]
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_packet", "validation_commands", "artifact_validation", "changed_files"],
+      "properties": {
+        "task_packet": {
+          "type": "string",
+          "minLength": 1
+        },
+        "validation_commands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["command", "status", "summary"],
+            "properties": {
+              "command": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "type": "string",
+                "enum": ["PASS", "FAIL", "BLOCKED", "NOT_RUN"]
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stdout_path": {
+                "type": "string"
+              },
+              "stderr_path": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "artifact_validation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["command", "status"],
+          "properties": {
+            "command": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "type": "string",
+              "enum": ["PASS", "FAIL", "BLOCKED", "NOT_RUN"]
+            },
+            "summary": {
+              "type": "string"
+            }
+          }
+        },
+        "changed_files": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "teach_artifact": {
+          "type": "string"
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classification", "permission_effect", "reason"],
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": ["qualified", "not_qualified", "needs_more_runs", "blocked"]
+        },
+        "permission_effect": {
+          "type": "string",
+          "enum": ["promote", "keep_current", "demote", "supervisor_required"]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

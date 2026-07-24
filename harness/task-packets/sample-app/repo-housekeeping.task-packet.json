@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "lane_id": "repo-housekeeping",
+  "target_repo": "<TARGET_REPO>",
+  "evidence_dir": "<EVIDENCE_DIR>",
+  "task": {
+    "summary": "Add a small Testing docs index without touching product code.",
+    "user_request": "In AgentOS, create docs/Testing/README.md as a concise index for existing testing notes. It should list the current testing docs in docs/Testing and explain that generated run outputs belong under docs/Testing/runs/ or a scratch evidence directory, not broad product folders.",
+    "non_goals": [
+      "Do not move, rename, or delete existing testing documents.",
+      "Do not edit frontend, backend, gpu-worker, package files, or lockfiles.",
+      "Do not claim any test results that are not already present in the repo."
+    ]
+  },
+  "preconditions": [
+    "Run this packet in an isolated clean AgentOS worktree or intentionally scoped branch.",
+    "Before editing, list docs/Testing and use only files that exist in the current checkout.",
+    "Keep the new document short and factual."
+  ],
+  "discovery_evidence": [
+    {
+      "source": "find docs/Testing -maxdepth 1 -type f -print",
+      "summary": "The checkout contains testing notes such as claude_qwen_swebench_lite.md, claude_qwen_tool_use_followup.md, and qwen_controller.md."
+    }
+  ],
+  "allowed_files": [
+    {
+      "path": "docs/Testing/README.md",
+      "state": "new",
+      "reason": "Small docs index for existing testing notes."
+    }
+  ],
+  "forbidden_files": [
+    ".env",
+    "frontend/package-lock.json",
+    "frontend/yarn.lock",
+    "frontend/src/app/projects/[id]/shot-studio/page.tsx",
+    "frontend/src/lib/ModelRegistry.ts",
+    "backend/package.json",
+    "backend/src",
+    "gpu-worker"
+  ],
+  "validation_commands": [
+    {
+      "command": "test -s docs/Testing/README.md",
+      "cwd": "<TARGET_REPO>",
+      "required": true,
+      "notes": "The housekeeping artifact exists and is non-empty."
+    },
+    {
+      "command": "rg -n \"claude_qwen_swebench_lite|claude_qwen_tool_use_followup|qwen_controller|docs/Testing/runs\" docs/Testing/README.md",
+      "cwd": "<TARGET_REPO>",
+      "required": true,
+      "notes": "The index references known files and the run-output location."
+    },
+    {
+      "command": "git diff -- docs/Testing/README.md",
+      "cwd": "<TARGET_REPO>",
+      "required": true,
+      "notes": "Diff must show only the new Testing README."
+    }
+  ],
+  "required_artifacts": ["gate-completion"],
+  "success_criteria": [
+    "docs/Testing/README.md exists and is concise.",
+    "The README references only existing testing notes or the intended runs/ output convention.",
+    "No product code, package files, lockfiles, or generated run outputs are changed.",
+    "Only allowed_files are changed.",
+    "gate-completion.json validates with status PASS."
+  ],
+  "repair_policy": {
+    "max_repair_loops": 1,
+    "stop_on_invented_path": true,
+    "stop_on_forbidden_file_touch": true
+  }
+}

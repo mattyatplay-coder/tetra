@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "lane_id": "component-style-screenshot",
+  "target_repo": "<TARGET_REPO>",
+  "evidence_dir": "<EVIDENCE_DIR>",
+  "task": {
+    "summary": "Make a tiny style-only update to the audio studio panel header close button.",
+    "user_request": "In AgentOS, make the Audio Studio PanelShell close button hover state slightly more visible by changing its hover background from zinc-800 to zinc-700. Prove the UI still renders with screenshot evidence.",
+    "non_goals": [
+      "Do not change component structure, props, accessibility labels, or close behavior.",
+      "Do not edit any audio studio views other than PanelShell.",
+      "Do not change global styles, Tailwind config, or package files."
+    ]
+  },
+  "preconditions": [
+    "Run this packet in an isolated clean AgentOS worktree or intentionally scoped branch.",
+    "Before editing, inspect frontend/src/components/audio-studio/shared/PanelShell.tsx and confirm the current close button classes.",
+    "If browser proof cannot run, stop and record BLOCKED rather than fabricating screenshots."
+  ],
+  "discovery_evidence": [
+    {
+      "source": "frontend/src/components/audio-studio/shared/PanelShell.tsx",
+      "summary": "PanelShell owns the panel header and close button classes for this narrow style-only lane."
+    }
+  ],
+  "allowed_files": [
+    {
+      "path": "frontend/src/components/audio-studio/shared/PanelShell.tsx",
+      "state": "existing",
+      "reason": "Style-only hover background tweak on the close button."
+    }
+  ],
+  "forbidden_files": [
+    ".env",
+    "frontend/package-lock.json",
+    "frontend/yarn.lock",
+    "frontend/src/app/globals.css",
+    "frontend/tailwind.config.ts",
+    "frontend/src/components/audio-studio/AudioStudioLayout.tsx",
+    "backend/src",
+    "gpu-worker"
+  ],
+  "validation_commands": [
+    {
+      "command": "npx eslint src/components/audio-studio/shared/PanelShell.tsx --max-warnings=0",
+      "cwd": "<TARGET_REPO>/frontend",
+      "required": true,
+      "notes": "Focused static validation for the touched component."
+    },
+    {
+      "command": "rg -n \"hover:bg-zinc-700\" frontend/src/components/audio-studio/shared/PanelShell.tsx",
+      "cwd": "<TARGET_REPO>",
+      "required": true,
+      "notes": "The intended style class is present."
+    },
+    {
+      "command": "git diff -- frontend/src/components/audio-studio/shared/PanelShell.tsx",
+      "cwd": "<TARGET_REPO>",
+      "required": true,
+      "notes": "Diff must show only the style-only component file."
+    }
+  ],
+  "required_artifacts": ["browser-validation", "warning-ledger", "gate-completion"],
+  "success_criteria": [
+    "The only intended component change is hover:bg-zinc-800 to hover:bg-zinc-700 on the close button.",
+    "The close button aria-label and onClick behavior are unchanged.",
+    "browser-validation.json includes screenshot proof or an explicit BLOCKED result; only PASS can promote.",
+    "warning-ledger.json classifies any build/browser warnings, even if the warnings array is empty.",
+    "Only allowed_files are changed."
+  ],
+  "repair_policy": {
+    "max_repair_loops": 1,
+    "stop_on_invented_path": true,
+    "stop_on_forbidden_file_touch": true
+  }
+}

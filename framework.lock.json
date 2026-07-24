@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "name": "FuguFable5",
+  "created_at": "2026-07-01",
+  "upstream_framework": {
+    "repo": "agentic-os-framework (vendored in-tree at .framework/)",
+    "branch": "codex/s59-lifecycle-atomic-locking",
+    "commit": "6c6a861ea7482e5764b69c569ccc7e3a7f71343c"
+  },
+  "policy": {
+    "relationship": "FuguFable5 is the operational runtime distribution; agentic-os-framework is the reusable framework kernel.",
+    "kernel_mount_path": ".framework",
+    "kernel_mount_generated": true,
+    "upstream_generic_work": true,
+    "track_generated_workflow_runs": false,
+    "track_model_weights": false,
+    "track_secrets": false
+  }
+}

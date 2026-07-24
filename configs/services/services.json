@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "services": [
+    {
+      "id": "claude-code",
+      "kind": "cli",
+      "command": "claude",
+      "required_for": ["interactive_primary_launch"],
+      "optional": true,
+      "live_check": {
+        "args": [
+          "--model",
+          "sonnet",
+          "--print",
+          "--output-format",
+          "json",
+          "--no-session-persistence",
+          "--max-budget-usd",
+          "0.05"
+        ],
+        "stdin": "Return exactly FF5_ROUTE_OK.",
+        "timeout_ms": 20000,
+        "expect_text": "FF5_ROUTE_OK"
+      }
+    },
+    {
+      "id": "opencode",
+      "kind": "cli",
+      "command": "opencode",
+      "required_for": ["parity_probe"],
+      "optional": true
+    },
+    {
+      "id": "codex-gpt-5.5",
+      "kind": "cli",
+      "command": "codex",
+      "required_for": ["gpt55_auto_slice_launch"],
+      "optional": false,
+      "live_check": {
+        "args": [
+          "exec",
+          "-c",
+          "model=gpt-5.5",
+          "-"
+        ],
+        "stdin": "Return exactly FF5_ROUTE_OK.",
+        "timeout_ms": 30000,
+        "expect_text": "FF5_ROUTE_OK"
+      }
+    },
+    {
+      "id": "ollama",
+      "kind": "http",
+      "url": "http://127.0.0.1:11434/api/tags",
+      "required_for": ["local_model_lanes"],
+      "optional": false
+    },
+    {
+      "id": "llama-cpp-openai",
+      "kind": "http",
+      "url": "http://127.0.0.1:8080/v1/models",
+      "required_for": ["local_model_lanes"],
+      "optional": true
+    },
+    {
+      "id": "litellm",
+      "kind": "http",
+      "url": "http://127.0.0.1:4000/model/info",
+      "required_for": ["cloud_alias_route_proof"],
+      "optional": true
+    }
+  ]
+}

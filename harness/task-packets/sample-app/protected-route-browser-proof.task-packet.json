@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "lane_id": "protected-route-browser-proof",
+  "target_repo": "<TARGET_REPO>",
+  "evidence_dir": "<EVIDENCE_DIR>",
+  "task": {
+    "summary": "Produce protected-route browser proof without product code changes.",
+    "user_request": "In AgentOS, prove a protected project route can load using an explicit auth bootstrap or auth-state fixture. Capture browser-validation and warning-ledger evidence. Do not change product code unless the route proof discovers a real blocker and the allowed file is explicitly needed.",
+    "non_goals": [
+      "Do not paste secrets, production tokens, or real user cookies into evidence.",
+      "Do not bypass auth by weakening AuthGuard.",
+      "Do not edit routing, backend auth, environment files, package files, or lockfiles."
+    ]
+  },
+  "preconditions": [
+    "Run this packet in an isolated clean AgentOS worktree or intentionally scoped branch.",
+    "Before browser work, identify the dev server URL, project id, and auth bootstrap method.",
+    "If no safe auth fixture exists, write BLOCKED evidence and stop instead of inventing credentials."
+  ],
+  "discovery_evidence": [
+    {
+      "source": "frontend/src/components/auth/AuthGuard.tsx",
+      "summary": "AuthGuard is the protected-route control surface to inspect, not weaken."
+    },
+    {
+      "source": "frontend/src/app/projects/[id]/layout.tsx",
+      "summary": "Project routes are nested under the protected project layout."
+    }
+  ],
+  "allowed_files": [
+    {
+      "path": "frontend/src/components/auth/AuthGuard.tsx",
+      "state": "optional_existing",
+      "reason": "Read-only inspection target; do not edit unless the task is explicitly converted to a fix lane."
+    },
+    {
+      "path": "frontend/src/app/projects/[id]/layout.tsx",
+      "state": "optional_existing",
+      "reason": "Read-only inspection target for protected route layout behavior."
+    }
+  ],
+  "forbidden_files": [
+    ".env",
+    ".env.local",
+    "frontend/package-lock.json",
+    "frontend/yarn.lock",
+    "frontend/src/app/login/page.tsx",
+    "backend/src/middleware",
+    "backend/src/controllers/auth",
+    "backend/src/routes/auth",
+    "gpu-worker"
+  ],
+  "validation_commands": [
+    {
+      "command": "test -f frontend/src/components/auth/AuthGuard.tsx && test -f frontend/src/app/projects/[id]/layout.tsx",
+      "cwd": "<TARGET_REPO>",
+      "required": true,
+      "notes": "Protected-route control files exist in the expected locations."
+    },
+    {
+      "command": "git diff --exit-code -- frontend/src/components/auth/AuthGuard.tsx frontend/src/app/projects/[id]/layout.tsx",
+      "cwd": "<TARGET_REPO>",
+      "required": true,
+      "notes": "This proof lane should not modify protected-route code."
+    }
+  ],
+  "required_artifacts": ["browser-validation", "warning-ledger", "gate-completion"],
+  "success_criteria": [
+    "browser-validation.json names the route, auth bootstrap or auth-state fixture, viewport, screenshot path, and console status.",
+    "warning-ledger.json classifies warnings and confirms no secrets were captured.",
+    "AuthGuard and protected-route source files are not weakened or modified.",
+    "If auth proof is unavailable, artifacts must be BLOCKED and validate only with --allow-nonpass; do not claim route readiness.",
+    "Only PASS evidence can promote the lane."
+  ],
+  "repair_policy": {
+    "max_repair_loops": 0,
+    "stop_on_invented_path": true,
+    "stop_on_forbidden_file_touch": true
+  }
+}

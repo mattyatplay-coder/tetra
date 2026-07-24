@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+# ff5 - FuguFable5 runtime launcher.
+
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT_DIR"
+
+usage() {
+  echo "ff5 launcher. Common commands:"
+  echo "  ./ff5 doctor"
+  echo "  ./ff5 governance init|mark|check ..."
+  echo "  ./ff5 claude --target-repo <repo> --slice-id <id> --evidence-dir <dir> [--dry-run]"
+  echo "  node workflow/scripts/ff5-runtime.mjs --help"
+}
+
+cmd="${1:-doctor}"
+shift || true
+
+case "$cmd" in
+  help|--help|-h)
+    usage
+    ;;
+  # Special routing for non-runtime scripts
+  advise|advisor)
+    exec node workflow/scripts/advise.mjs "$@"
+    ;;
+  radar|open-work)
+    exec bash workflow/scripts/open-work-radar.sh "$@"
+    ;;
+  park)
+    exec bash workflow/scripts/park-slice.sh "$@"
+    ;;
+  sync-framework|framework-sync)
+    exec node workflow/scripts/sync-framework.mjs sync "$@"
+    ;;
+  framework-status|framework)
+    exec node workflow/scripts/sync-framework.mjs status "$@"
+    ;;
+  validate-evidence|evidence)
+    exec node workflow/scripts/validate-evidence-artifacts.mjs "$@"
+    ;;
+  validate-lane-result|lane-result)
+    exec node workflow/scripts/validate-lane-result.mjs "$@"
+    ;;
+  validate-product-loop|product-loop-proof|product-loop)
+    exec node workflow/scripts/validate-product-loop.mjs "$@"
+    ;;
+  qualify-models|qualification|scorecards)
+    exec node workflow/scripts/qualify-models.mjs "$@"
+    ;;
+  guardrail-canaries|guardrails|canaries)
+    exec node workflow/scripts/guardrail-canaries.mjs "$@"
+    ;;
+  browser-proof-fixture|browser-fixture|browser-proof)
+    exec node workflow/scripts/browser-proof-fixture.mjs "$@"
+    ;;
+  browser-proof-runner|browser-runner|browser-proof-real)
+    exec node workflow/scripts/browser-proof-runner.mjs "$@"
+    ;;
+  governance|session-governance)
+    exec node workflow/scripts/ff5-session-governance.mjs "$@"
+    ;;
+  worktrees|managed-worktrees)
+    exec node workflow/scripts/ff5-managed-worktrees.mjs "$@"
+    ;;
+  claude|claude-code)
+    exec node workflow/scripts/ff5-claude-launcher.mjs "$@"
+    ;;
+  mcp-server|mcp)
+    exec node workflow/scripts/ff5-mcp-server.mjs "$@"
+    ;;
+  audit-skills|skills)
+    exec node workflow/scripts/audit-skill-shelves.mjs "$@"
+    ;;
+  docs-check|docs)
+    exec node workflow/scripts/docs-check.mjs "$@"
+    ;;
+  nightly|nightly-lanes)
+    if [ "${1:-}" = "install" ]; then
+      echo "Manual install (loading the plist = opting in to LIVE nightly lane runs):"
+      echo "  cp workflow/templates/com.ff5.nightly-lanes.plist ~/Library/LaunchAgents/"
+      echo "  launchctl load ~/Library/LaunchAgents/com.ff5.nightly-lanes.plist"
+    else
+      exec bash workflow/scripts/nightly-lanes.sh "$@"
+    fi
+    ;;
+  hooks)
+    git config core.hooksPath .githooks
+    chmod +x .githooks/* 2>/dev/null || true
+    echo "git core.hooksPath -> .githooks (self-marking ledger active)"
+    ;;
+  test)
+    shift || true
+    echo "=== Syntax checks (all *.mjs) ==="
+    while IFS= read -r -d '' script; do
+      node --check "$script"
+    done < <(find workflow/scripts -name '*.mjs' -print0)
+    echo "=== Running test runners ==="
+    while IFS= read -r -d '' test_script; do
+      node "$test_script"
+    done < <(find workflow/scripts -name 'test-*.mjs' -print0)
+    echo "=== Additional core runners ==="
+    node workflow/scripts/guardrail-canaries.mjs
+    node workflow/scripts/audit-skill-shelves.mjs
+    node workflow/scripts/docs-check.mjs
+    ;;
+  *)
+    # Default: node is the real entry point for doctor, lanes, run-lane, launch, etc.
+    exec node workflow/scripts/ff5-runtime.mjs "$cmd" "$@"
+    ;;
+esac

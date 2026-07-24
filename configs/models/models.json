@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0.0",
+  "models": [
+    {
+      "id": "gpt-5.5",
+      "label": "GPT-5.5 via Codex CLI",
+      "provider": "openai_codex_cli",
+      "role": "high-capability auto-slice lane runner for real AgentOS feature implementation",
+      "route_kind": "codex_cli",
+      "status": "registered_requires_live_route_proof",
+      "launcher_profile": "gpt-5.5",
+      "runner": "codex",
+      "allowed_task_classes": [
+        "default_scoped_coding",
+        "autonomous_full_stack",
+        "architecture_or_deep_review",
+        "browser_ui_control_scaffolded",
+        "real_model_registry_edit",
+        "focused_regression_test",
+        "repo_housekeeping_minimality_okf",
+        "component_style_scaffolded_browser",
+        "ltx_ingredients_feature_slice"
+      ]
+    },
+    {
+      "id": "qwen3-coder-30b",
+      "label": "Qwen3 Coder 30B",
+      "provider": "cloud_or_local_proxy",
+      "role": "primary scoped coding route",
+      "route_kind": "cloud_alias_or_direct_service",
+      "status": "registered_requires_live_route_proof",
+      "launcher_profile": "qwen",
+      "allowed_task_classes": ["default_scoped_coding", "autonomous_full_stack"]
+    },
+    {
+      "id": "claude-sonnet",
+      "label": "Claude Sonnet",
+      "provider": "anthropic_claude_code",
+      "role": "supervised coding baseline and high-capability lane runner",
+      "route_kind": "claude_code_cli",
+      "status": "registered_requires_live_route_proof",
+      "launcher_profile": "sonnet",
+      "allowed_task_classes": [
+        "sonnet_scoped_coding",
+        "browser_ui_control_scaffolded",
+        "real_model_registry_edit",
+        "focused_regression_test",
+        "repo_housekeeping_minimality_okf",
+        "component_style_scaffolded_browser"
+      ]
+    },
+    {
+      "id": "glm-5.2",
+      "label": "GLM-5.2",
+      "provider": "cloud",
+      "role": "architecture and deep review",
+      "route_kind": "cloud_alias_or_direct_service",
+      "status": "registered_requires_live_route_proof",
+      "launcher_profile": "glm",
+      "allowed_task_classes": ["architecture_or_deep_review"]
+    },
+    {
+      "id": "nemotron-3-ultra",
+      "label": "Nemotron 3 Ultra",
+      "provider": "cloud",
+      "role": "triage and summary review",
+      "route_kind": "cloud_alias_or_direct_service",
+      "status": "registered_requires_live_route_proof",
+      "launcher_profile": "nemotron",
+      "allowed_task_classes": ["triage_summary_small_review"]
+    },
+    {
+      "id": "gemma-fable5-q6",
+      "label": "Gemma 4 12B Agentic Fable5 Q6",
+      "provider": "local_llama_cpp_or_ollama",
+      "role": "bounded small-model UI/docs/housekeeping lane",
+      "route_kind": "local_model",
+      "status": "bounded_delegatable_after_harness_proof",
+      "launcher_profile": "gemma",
+      "runner": "ollama-fileops",
+      "runtime_model": "gemma4-v2-q6-k-ctx8192:latest",
+      "required_context_tokens": 8192,
+      "fixed_port": 11434,
+      "tier": "small",
+      "capability_tiers": ["tiny-mechanical"],
+      "allowed_task_classes": [
+        "repo_housekeeping_minimality_okf",
+        "component_style_scaffolded_browser",
+        "browser_ui_control_scaffolded",
+        "tiny_mechanical"
+      ]
+    },
+    {
+      "id": "ornith-1.0-9b-q6",
+      "label": "Ornith 1.0 9B Q6",
+      "provider": "local_llama_cpp_or_ollama",
+      "role": "bounded small-model exact edit and focused test lane",
+      "route_kind": "local_model",
+      "status": "bounded_delegatable_after_harness_proof",
+      "launcher_profile": "ornith",
+      "runner": "ollama-fileops",
+      "runtime_model": "ornith-1.0-9b-q6-k:latest",
+      "required_context_tokens": 8192,
+      "fixed_port": 11434,
+      "tier": "small",
+      "capability_tiers": ["tiny-mechanical"],
+      "allowed_task_classes": [
+        "focused_regression_test",
+        "typescript_utility_test",
+        "real_model_registry_edit",
+        "simple_backend_api_change",
+        "tiny_mechanical"
+      ]
+    },
+    {
+      "id": "qwen2.5-14b-instruct",
+      "label": "Qwen2.5 14B Instruct (API or local)",
+      "provider": "cloud_or_local_proxy",
+      "role": "medium small-model for tiny mechanical + some research recall",
+      "route_kind": "cloud_alias_or_direct_service",
+      "status": "registered_requires_live_route_proof",
+      "launcher_profile": "qwen",
+      "tier": "medium",
+      "capability_tiers": ["tiny-mechanical", "standard"],
+      "allowed_task_classes": [
+        "tiny_mechanical",
+        "repo_housekeeping_minimality_okf"
+      ]
+    },
+    {
+      "id": "small-open-generic",
+      "label": "Generic 9-12B Small Open (local/API qualified)",
+      "provider": "local_or_qualified_api",
+      "role": "fallback small model for tiny-mechanical after qualification",
+      "route_kind": "local_model",
+      "status": "requires_lane_qualification",
+      "tier": "small",
+      "capability_tiers": ["tiny-mechanical"],
+      "launcher_profile": "local",
+      "allowed_task_classes": ["tiny_mechanical", "repo_housekeeping_minimality_okf", "focused_regression_test"]
+    }
+  ]
+}

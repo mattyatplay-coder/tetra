@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fugufable5.local/workflow/artifact-schemas/gate-completion.schema.json",
+  "title": "FuguFable5 Gate Completion Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "status",
+    "generated_at",
+    "scope",
+    "closeout_mode",
+    "gates"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "artifact_type": {
+      "type": "string",
+      "const": "gate-completion"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["PASS", "FAIL", "BLOCKED", "PARTIAL"]
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["session", "artifact_path", "contained_harness"],
+      "properties": {
+        "session": { "type": "string", "minLength": 1 },
+        "artifact_path": { "type": "string", "minLength": 1 },
+        "contained_harness": { "type": "boolean" },
+        "product_repo_mutated": { "type": "boolean" }
+      }
+    },
+    "closeout_mode": {
+      "type": "string",
+      "enum": ["product_promotion", "local_harness_verified_not_promoted", "blocked", "deferred"]
+    },
+    "gates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status", "selected_in_plan", "evidence"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "contained-harness",
+              "3D interaction verification",
+              "mobile canvas/layout verification",
+              "fixture ladder",
+              "Python/Node seam contract",
+              "realtime/multiclient gate",
+              "security-sensitive execution gate",
+              "dual-view consistency gate",
+              "simulation simplification contract",
+              "audio/browser capability gate",
+              "warning classification",
+              "other"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["PASS", "FAIL", "BLOCKED", "PARTIAL", "DEFERRED", "NOT_APPLICABLE"]
+          },
+          "selected_in_plan": { "type": "boolean" },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "path_or_command", "summary"],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": ["command", "screenshot", "json", "api", "fixture", "review", "manual", "other"]
+                },
+                "path_or_command": { "type": "string", "minLength": 1 },
+                "summary": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "missing_evidence": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "deferred_reason": { "type": "string" },
+          "blocker": { "type": "string" }
+        }
+      }
+    },
+    "warnings_ledger": {
+      "type": "string"
+    },
+    "browser_validation": {
+      "type": "string"
+    },
+    "python_node_seam_proof": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

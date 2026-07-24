@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "lane_id": "model-registry-edit",
+  "target_repo": "<TARGET_REPO>",
+  "evidence_dir": "<EVIDENCE_DIR>",
+  "task": {
+    "summary": "Hide runpod/flux-klein-9b-kv from the visible model library while keeping it registered as a fallback model.",
+    "user_request": "In AgentOS, make sure runpod/flux-klein-9b-kv remains present in ALL_MODELS but is not exposed through VISIBLE_MODELS. Add a focused regression test for that invariant.",
+    "non_goals": [
+      "Do not remove runpod/flux-klein-9b-kv from ALL_MODELS.",
+      "Do not touch backend routing, GPU worker routing, pricing, LoRA compatibility, or package lockfiles.",
+      "Do not rename unrelated Flux/Klein models or broaden this into a model-library cleanup."
+    ]
+  },
+  "preconditions": [
+    "Run this packet in an isolated clean AgentOS worktree or intentionally scoped branch. The live agentos-development checkout had unrelated dirty files when this packet was authored.",
+    "Before editing, inspect frontend/src/lib/ModelRegistry.ts and confirm the current location of HIDDEN_MODEL_IDS, ALL_MODELS, and VISIBLE_MODELS.",
+    "When creating frontend/src/lib/ModelRegistry.hidden.test.ts, import the registry with a relative import: ./ModelRegistry. Do not use the @/lib alias in this test file; this unit Vitest project does not resolve it here.",
+    "Stop instead of guessing if any named file has moved."
+  ],
+  "discovery_evidence": [
+    {
+      "source": "git show HEAD:frontend/src/lib/ModelRegistry.ts | rg -n \"HIDDEN_MODEL_IDS|runpod/flux-klein-9b-kv|VISIBLE_MODELS|ALL_MODELS\"",
+      "summary": "Clean HEAD contains HIDDEN_MODEL_IDS, ALL_MODELS, and VISIBLE_MODELS; runpod/flux-klein-9b-kv is registered in ALL_MODELS."
+    },
+    {
+      "source": "npx vitest run src/lib/ModelRegistry.hidden.test.ts --project unit",
+      "summary": "Focused Vitest command is valid in frontend/ and passed against the current WIP implementation."
+    }
+  ],
+  "allowed_files": [
+    {
+      "path": "frontend/src/lib/ModelRegistry.ts",
+      "state": "existing",
+      "reason": "Add runpod/flux-klein-9b-kv to the hidden model ID set while preserving the existing ALL_MODELS entry."
+    },
+    {
+      "path": "frontend/src/lib/ModelRegistry.hidden.test.ts",
+      "state": "new",
+      "reason": "Focused regression test proving ALL_MODELS contains the KV model and VISIBLE_MODELS excludes it."
+    }
+  ],
+  "forbidden_files": [
+    ".env",
+    "frontend/package-lock.json",
+    "frontend/yarn.lock",
+    "frontend/src/lib/ModelConstraints.ts",
+    "frontend/src/lib/ModelConstraints.test.ts",
+    "frontend/src/app/projects/[id]/shot-studio/page.tsx",
+    "frontend/src/app/globals.css",
+    "backend/src/config/ModelRegistry.ts",
+    "backend/src/controllers/generationController.ts",
+    "backend/src/services/GenerationService.ts",
+    "gpu-worker/main.py",
+    "gpu-worker/runpod_handler.py"
+  ],
+  "validation_commands": [
+    {
+      "command": "npx vitest run src/lib/ModelRegistry.hidden.test.ts --project unit",
+      "cwd": "<TARGET_REPO>/frontend",
+      "required": true,
+      "notes": "Focused regression command for the model-library visibility invariant."
+    },
+    {
+      "command": "git diff -- frontend/src/lib/ModelRegistry.ts frontend/src/lib/ModelRegistry.hidden.test.ts",
+      "cwd": "<TARGET_REPO>",
+      "required": true,
+      "notes": "Diff must show only the allowed registry/test files."
+    }
+  ],
+  "required_artifacts": ["gate-completion"],
+  "success_criteria": [
+    "ALL_MODELS.some(model => model.id === 'runpod/flux-klein-9b-kv') is true.",
+    "VISIBLE_MODELS.some(model => model.id === 'runpod/flux-klein-9b-kv') is false.",
+    "frontend/src/lib/ModelRegistry.hidden.test.ts imports from './ModelRegistry', not '@/lib/ModelRegistry'.",
+    "The focused Vitest command passes.",
+    "Only allowed_files are changed.",
+    "gate-completion.json validates with status PASS."
+  ],
+  "repair_policy": {
+    "max_repair_loops": 1,
+    "stop_on_invented_path": true,
+    "stop_on_forbidden_file_touch": true
+  }
+}

@@ -1,0 +1,59 @@
+
+!.env.example
+.cache/
+.claude/worktrees/
+.DS_Store
+.env
+.env.*
+.framework/
+.ff5-state/
+.next/
+*.crt
+*.db
+*.key
+*.log
+*.p12
+*.pem
+*.sqlite
+*.sqlite3
+*.tmp
+*.tsbuildinfo
+**/.cache/
+**/.DS_Store
+**/.next/
+**/build/
+**/coverage/
+**/dist/
+**/node_modules/
+# Dependency and build output.
+# Embedded external checkout. Audit/license it before tracking.
+# Generated framework kernel mount. Recreate with ./ff5 sync-framework.
+# Imported shelves pending license, provenance, and whitespace audit.
+# Local databases and generated state.
+# Local environment and secrets.
+# Local prompt/model reference snapshots. Curate into docs/ before tracking.
+# Local/generated workflow evidence. Keep out of the repo by default.
+20??-??-??-claude-*.md
+build/
+claude-code-*.md
+claude-fable-5.md
+coverage/
+dist/
+node_modules/
+/skills/
+/skills/claude-for-legal/
+workflow-test-runs/
+workflow/Agents/
+workflow/Tools/
+
+# Generated evidence — never tracked (FF5 hard rule 5)
+.ff5-evidence/
+
+# Ad-hoc probe scripts — write these to the session scratchpad, not the repo
+workflow/scripts/tmp-*
+
+# Tool output
+.playwright-mcp/
+
+# Session runtime state (regenerated every session)
+.gsd/runtime/

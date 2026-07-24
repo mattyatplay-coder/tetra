@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "lane_id": "ui-copy-control-tweak",
+  "target_repo": "<TARGET_REPO>",
+  "evidence_dir": "<EVIDENCE_DIR>",
+  "task": {
+    "summary": "Make a small Preferences page copy tweak and prove it in browser evidence.",
+    "user_request": "In AgentOS, change the Preferences page label from 'UI Click Sounds' to 'Interface Click Sounds' without changing the toggle behavior.",
+    "non_goals": [
+      "Do not change Zustand preferences behavior.",
+      "Do not edit global styles, layout shells, auth, backend, or package files.",
+      "Do not change the tooltip toggle copy."
+    ]
+  },
+  "preconditions": [
+    "Run this packet in an isolated clean AgentOS worktree or intentionally scoped branch.",
+    "Before editing, inspect frontend/src/app/settings/preferences/page.tsx and confirm the existing label text.",
+    "If browser proof cannot run, stop and record BLOCKED rather than fabricating screenshots."
+  ],
+  "discovery_evidence": [
+    {
+      "source": "frontend/src/app/settings/preferences/page.tsx",
+      "summary": "The Preferences page currently renders the click sound toggle label and title text in one page-level TSX file."
+    }
+  ],
+  "allowed_files": [
+    {
+      "path": "frontend/src/app/settings/preferences/page.tsx",
+      "state": "existing",
+      "reason": "Copy-only label change for the click sounds preference."
+    }
+  ],
+  "forbidden_files": [
+    ".env",
+    "frontend/package-lock.json",
+    "frontend/yarn.lock",
+    "frontend/src/lib/stores/usePreferencesStore.ts",
+    "frontend/src/app/layout.tsx",
+    "frontend/src/app/globals.css",
+    "backend/src",
+    "gpu-worker"
+  ],
+  "validation_commands": [
+    {
+      "command": "npx eslint src/app/settings/preferences/page.tsx --max-warnings=0",
+      "cwd": "<TARGET_REPO>/frontend",
+      "required": true,
+      "notes": "Focused static validation for the touched page."
+    },
+    {
+      "command": "rg -n \"Interface Click Sounds\" frontend/src/app/settings/preferences/page.tsx",
+      "cwd": "<TARGET_REPO>",
+      "required": true,
+      "notes": "The new copy is present."
+    },
+    {
+      "command": "git diff -- frontend/src/app/settings/preferences/page.tsx",
+      "cwd": "<TARGET_REPO>",
+      "required": true,
+      "notes": "Diff must show only the allowed copy/control file."
+    }
+  ],
+  "required_artifacts": ["browser-validation", "gate-completion"],
+  "success_criteria": [
+    "The visible label reads 'Interface Click Sounds'.",
+    "The click sound toggle behavior remains wired to setEnableClickSounds.",
+    "browser-validation.json includes a screenshot or blocked status for /settings/preferences.",
+    "Only allowed_files are changed.",
+    "browser-validation.json and gate-completion.json validate with status PASS before promotion."
+  ],
+  "repair_policy": {
+    "max_repair_loops": 1,
+    "stop_on_invented_path": true,
+    "stop_on_forbidden_file_touch": true
+  }
+}
