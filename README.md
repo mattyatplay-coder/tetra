@@ -1,4 +1,4 @@
-# 
+## Tetra 
 
 Tetra is the operational agentic OS distribution for this workspace. It should use `agentic-os-framework` as the reusable kernel, while keeping model routing, local harnesses, workflow gates, Teach artifacts, and readiness evidence in this repo.
 
