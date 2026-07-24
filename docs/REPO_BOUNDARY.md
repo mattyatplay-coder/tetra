@@ -1,6 +1,6 @@
 # Repository Boundary
 
-FuguFable5 should be a runtime distribution, not a dumping ground for every framework experiment.
+Tetra should be a runtime distribution, not a dumping ground for every framework experiment.
 
 ## Keep Here
 
@@ -30,7 +30,7 @@ FuguFable5 should be a runtime distribution, not a dumping ground for every fram
 
 ## First Merge Rule
 
-When a change could belong in both places, implement it in FuguFable5 only until it has passed at least one real workflow run. Then upstream the generic part to `agentic-os-framework` and keep only FF5-specific runtime policy here.
+When a change could belong in both places, implement it in Tetra only until it has passed at least one real workflow run. Then upstream the generic part to `agentic-os-framework` and keep only FF5-specific runtime policy here.
 
 ## Current Dependency Warning
 

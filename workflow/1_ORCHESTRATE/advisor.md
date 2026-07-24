@@ -6,7 +6,7 @@ status: working
 
 # advisor — the Fugu stage router
 
-The "fugu" in FuguFable5: appoint an orchestrator, then hand each workflow
+The "fugu" in Tetra: appoint an orchestrator, then hand each workflow
 stage to the model best suited to carry it out efficiently.
 
 ## When to use

@@ -14,7 +14,7 @@
   <key>ProgramArguments</key>
   <array>
     <string>/bin/bash</string>
-    <string>/Users/you/Claude_Fable_5/FuguFable5/workflow/scripts/nightly-lanes.sh</string>
+    <string>/Users/you/Claude_Fable_5/Tetra/workflow/scripts/nightly-lanes.sh</string>
   </array>
   <key>EnvironmentVariables</key>
   <dict>
@@ -31,8 +31,8 @@
     <integer>30</integer>
   </dict>
   <key>StandardOutPath</key>
-  <string>/Users/you/Claude_Fable_5/FuguFable5/.ff5-evidence/nightly/launchd.log</string>
+  <string>/Users/you/Claude_Fable_5/Tetra/.ff5-evidence/nightly/launchd.log</string>
   <key>StandardErrorPath</key>
-  <string>/Users/you/Claude_Fable_5/FuguFable5/.ff5-evidence/nightly/launchd.log</string>
+  <string>/Users/you/Claude_Fable_5/Tetra/.ff5-evidence/nightly/launchd.log</string>
 </dict>
 </plist>

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://fugufable5.local/workflow/orchestrator/workflow-run.schema.json",
-  "title": "FuguFable5 Conductor Workflow Run",
+  "$id": "https://tetra.local/workflow/orchestrator/workflow-run.schema.json",
+  "title": "Tetra Conductor Workflow Run",
   "type": "object",
   "additionalProperties": false,
   "required": [

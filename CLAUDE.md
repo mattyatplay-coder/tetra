@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# FuguFable5 (FF5) — Control-Plane Repo
+# Tetra (FF5) — Control-Plane Repo
 
 FF5 is where coding tasks **start**. Product code gets **built** in a separate target repo.
 

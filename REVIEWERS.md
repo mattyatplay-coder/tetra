@@ -1,6 +1,6 @@
 # Tetra — external review
 
-This repo is a sanitized snapshot of the **FuguFable5** agentic harness plus the
+This repo is a sanitized snapshot of the **Tetra** agentic harness plus the
 **agentic-os-framework** kernel (vendored at `.framework/`), packaged for outside review.
 
 ## What we want from you (round 1)
@@ -17,7 +17,7 @@ File findings as GitHub issues (one per bug) or a single review doc — your cal
 
 ## Orientation
 
-- `README.md` — what FuguFable5 is and how the harness runs.
+- `README.md` — what Tetra is and how the harness runs.
 - `workflow/` — the workflow SOP, gates, and scripts (the core of the harness).
 - `.framework/` — the reusable kernel (skills, hooks, rules, agents).
 - `.claude/skills/` — the skill surface the harness exposes.

@@ -1,6 +1,6 @@
 ---
 name: product-code-adjacent-canary
-description: Run a Fugu Fable 5 representative app-code canary with strict allowlists, focused tests, and rollback proof.
+description: Run a Tetra 5 representative app-code canary with strict allowlists, focused tests, and rollback proof.
 status: candidate
 model_eligibility: sonnet-fable5-or-opus
 ---

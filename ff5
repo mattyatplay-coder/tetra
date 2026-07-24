@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ff5 - FuguFable5 runtime launcher.
+# ff5 - Tetra runtime launcher.
 
 set -euo pipefail
 

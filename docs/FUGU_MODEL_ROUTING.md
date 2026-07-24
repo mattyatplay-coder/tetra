@@ -1,4 +1,4 @@
-# FuguFable5 Model Routing Decision Tree (extended for small open models)
+# Tetra Model Routing Decision Tree (extended for small open models)
 
 Based on the Claude-only session checklist (Opus 4.6 fast/mech, 4.7 default, Fable5 high-stakes, Sonnet control).
 

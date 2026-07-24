@@ -6,7 +6,7 @@ Ship date: 2026-07-12
 
 ## 1. What it does
 
-This control-plane feature makes every product build begin in FuguFable5 while
+This control-plane feature makes every product build begin in Tetra while
 requiring an explicit assigned target repository. It creates a per-session
 ledger and checklist status view, prevents out-of-order completion, and refuses
 to let an opted-in Claude session claim overall completion until Review, Memory,

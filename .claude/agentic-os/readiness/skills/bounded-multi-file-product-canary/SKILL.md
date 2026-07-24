@@ -1,6 +1,6 @@
 ---
 name: bounded-multi-file-product-canary
-description: Run a constrained Fugu Fable 5 multi-file product task canary with exact allowlists, declared test plan, rollback proof, and context handoff trigger.
+description: Run a constrained Tetra 5 multi-file product task canary with exact allowlists, declared test plan, rollback proof, and context handoff trigger.
 status: candidate
 model_eligibility: sonnet-fable5-or-opus
 ---

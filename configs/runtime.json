@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "name": "FuguFable5 runtime",
+  "name": "Tetra runtime",
   "default_command": "doctor",
   "launch_guard_env": "FF5_ENABLE_LAUNCH",
   "launcher": {

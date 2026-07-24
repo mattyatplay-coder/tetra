@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://fugufable5.local/workflow/artifact-schemas/browser-validation.schema.json",
-  "title": "FuguFable5 Browser Validation Artifact",
+  "$id": "https://tetra.local/workflow/artifact-schemas/browser-validation.schema.json",
+  "title": "Tetra Browser Validation Artifact",
   "type": "object",
   "additionalProperties": false,
   "required": [

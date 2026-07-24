@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://fugufable5.local/harness/scorecard.schema.json",
-  "title": "FuguFable5 Model Lane Scorecard",
+  "$id": "https://tetra.local/harness/scorecard.schema.json",
+  "title": "Tetra Model Lane Scorecard",
   "type": "object",
   "additionalProperties": false,
   "required": [

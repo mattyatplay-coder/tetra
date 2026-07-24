@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://fugufable5.local/workflow/artifact-schemas/gate-completion.schema.json",
-  "title": "FuguFable5 Gate Completion Artifact",
+  "$id": "https://tetra.local/workflow/artifact-schemas/gate-completion.schema.json",
+  "title": "Tetra Gate Completion Artifact",
   "type": "object",
   "additionalProperties": false,
   "required": [

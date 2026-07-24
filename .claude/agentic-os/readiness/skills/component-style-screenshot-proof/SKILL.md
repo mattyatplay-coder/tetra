@@ -1,6 +1,6 @@
 ---
 name: component-style-screenshot-proof
-description: Reproduce the verified Fugu Fable 5 component-style eval-route pattern from a strict local executor task packet. Use for small, exact component style updates that require TypeScript validation plus browser screenshot proof; do not use for protected product routes or broad UI redesigns.
+description: Reproduce the verified Tetra 5 component-style eval-route pattern from a strict local executor task packet. Use for small, exact component style updates that require TypeScript validation plus browser screenshot proof; do not use for protected product routes or broad UI redesigns.
 status: candidate
 model_eligibility: gemma4-v2-Q6_K-with-local-executor-harness
 ---

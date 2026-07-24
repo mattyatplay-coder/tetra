@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://fugufable5.local/harness/task-packet.schema.json",
-  "title": "FuguFable5 Golden Lane Task Packet",
+  "$id": "https://tetra.local/harness/task-packet.schema.json",
+  "title": "Tetra Golden Lane Task Packet",
   "type": "object",
   "additionalProperties": false,
   "required": [

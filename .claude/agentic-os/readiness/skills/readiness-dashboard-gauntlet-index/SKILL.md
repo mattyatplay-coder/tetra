@@ -1,6 +1,6 @@
 ---
 name: readiness-dashboard-gauntlet-index
-description: Build the Fugu Fable 5 readiness dashboard and gauntlet index from canonical S31-S41 evidence while separating proven, designed-only, missing, and blocked work.
+description: Build the Tetra 5 readiness dashboard and gauntlet index from canonical S31-S41 evidence while separating proven, designed-only, missing, and blocked work.
 status: candidate
 model_eligibility: local-scanning-or-stronger
 ---

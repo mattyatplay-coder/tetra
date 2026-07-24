@@ -4,7 +4,7 @@ type: teach
 teach_type: recipe
 status: verified
 created: 2026-07-14
-repo: /Users/you/Claude_Fable_5/FuguFable5
+repo: /Users/you/Claude_Fable_5/Tetra
 slice_or_task: S62-session-style-defaults
 task_type: housekeeping
 audience_model: coding-agent
@@ -86,7 +86,7 @@ Use a `session-style-defaults` skill only if multiple projects need an identical
 {
   "schema_version": "1.0.0",
   "lane_id": "tiny-mechanical",
-  "target_repo": "/Users/you/Claude_Fable_5/FuguFable5",
+  "target_repo": "/Users/you/Claude_Fable_5/Tetra",
   "evidence_dir": ".ff5-evidence/S62-session-style-defaults",
   "task": {
     "summary": "Set FF5 project session defaults.",
@@ -102,7 +102,7 @@ Use a `session-style-defaults` skill only if multiple projects need an identical
   ],
   "forbidden_files": [".claude/settings.local.json", ".env", "node_modules"],
   "validation_commands": [
-    {"command": "claude --init-only", "cwd": "/Users/you/Claude_Fable_5/FuguFable5", "required": true, "notes": "SessionStart exits cleanly"}
+    {"command": "claude --init-only", "cwd": "/Users/you/Claude_Fable_5/Tetra", "required": true, "notes": "SessionStart exits cleanly"}
   ],
   "required_artifacts": ["warning-ledger"],
   "success_criteria": ["Both plugins are project-declared", "SessionStart emits both defaults"],

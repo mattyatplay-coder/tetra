@@ -1,6 +1,6 @@
 ---
 name: local-scanning-canary
-description: Run a read-only Fugu Fable 5 local_scanning canary that produces cited readiness status indexes.
+description: Run a read-only Tetra 5 local_scanning canary that produces cited readiness status indexes.
 status: candidate
 model_eligibility: gemma-scout-or-haiku
 ---

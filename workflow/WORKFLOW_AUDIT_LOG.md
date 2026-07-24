@@ -16,7 +16,7 @@ Session shape: research → approach → plan → plan-review, build handed to O
 
 | # | Status | Finding | Suggested fix |
 |---|---|---|---|
-| F1 | open | Skill-registry ambiguity: SESSION_CHECKLIST references stage skills by path (`1_ORCHESTRATE/task-lifecycle`), but in a AgentOS session several of those names resolve to the AgentOS `.framework` mirrors, not the FuguFable5 originals. Which registry is authoritative when both exist is undefined. | Checklist preamble should state resolution order (product-workspace mirror wins / FuguFable5 wins / must match) and how to detect divergence. |
+| F1 | open | Skill-registry ambiguity: SESSION_CHECKLIST references stage skills by path (`1_ORCHESTRATE/task-lifecycle`), but in a AgentOS session several of those names resolve to the AgentOS `.framework` mirrors, not the Tetra originals. Which registry is authoritative when both exist is undefined. | Checklist preamble should state resolution order (product-workspace mirror wins / Tetra wins / must match) and how to detect divergence. |
 | F2 | open | §1 model-qualification checkboxes (`./ff5 lanes`, run-lane, benchmark, validate-lane-result) have no explicit N/A path; every non-qualification session re-derives that 4 boxes are skippable. | Group them under a single conditional heading: "Model-qualification sessions only — otherwise mark N/A once." |
 | F3 | open | §5 requires naming artifact-schemas "for every matching surface" at PLAN time, but `validate-evidence-artifacts.mjs` can only validate artifacts that exist — a planning-only session has no mechanical check that its declared names are valid schema types. | Add a `--declare-only` mode to the validator (validates names against `artifact-schemas/*.schema.json` filenames without requiring instances), or split the checklist item into "declare at plan" / "validate at build". |
 | F4 | open | §4 prototype checkbox is binary: a session that deliberately waives the prototype (feasibility already proven by shipped components) can only leave it unchecked — indistinguishable from "forgot". | Checklist items that are decisions (not actions) need a third state: `waived: <reason>` recorded in the binder. Same applies to §4 gauntlet. |
@@ -54,7 +54,7 @@ warning ledger absorbed review Mediums as typed deferrals instead of scope creep
 ## Cross-session themes (as of 2026-07-08)
 
 1. **Two-workspace split is the root of F1/F3/G1/G7:** the workflow's skills, schemas,
-   and validators live in FuguFable5 while sessions run (and binders live) in product
+   and validators live in Tetra while sessions run (and binders live) in product
    workspaces. Every path-coupled tool needs an explicit "workspace root vs workflow
    root" contract.
 2. **Checklists need decision states, not just checkboxes** (F2/F4): N/A and

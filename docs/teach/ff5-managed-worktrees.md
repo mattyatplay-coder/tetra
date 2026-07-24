@@ -4,7 +4,7 @@ type: teach
 teach_type: recipe
 status: verified
 created: 2026-07-12
-repo: /Users/you/Claude_Fable_5/FuguFable5
+repo: /Users/you/Claude_Fable_5/Tetra
 slice_or_task: S62-managed-worktrees
 task_type: workflow safety and isolated product coding
 audience_model: small-local
@@ -46,7 +46,7 @@ session without a user decision.
 
 ## Prerequisites
 
-1. Start in `/Users/you/Claude_Fable_5/FuguFable5`.
+1. Start in `/Users/you/Claude_Fable_5/Tetra`.
 2. Have a clean primary Git source checkout with a recorded remote, for example
    `/Users/you/agentos/agentos-development`.
 3. Know the slice ID and FF5 evidence directory.

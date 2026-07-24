@@ -4,7 +4,7 @@ type: teach
 teach_type: recipe
 status: verified
 created: 2026-07-22
-repo: /Users/you/Claude_Fable_5/FuguFable5
+repo: /Users/you/Claude_Fable_5/Tetra
 slice_or_task: S100-ff5-automation-scripts
 task_type: workflow automation
 audience_model: small-local

@@ -26,7 +26,7 @@ node workflow/scripts/audit-skill-shelves.mjs
 
 ## Known Dependency Boundary
 
-Several imported skills reference upstream `.framework/` scripts or agents. That is intentional for this stage: FuguFable5 is the runtime distribution, while `agentic-os-framework` remains the reusable kernel.
+Several imported skills reference upstream `.framework/` scripts or agents. That is intentional for this stage: Tetra is the runtime distribution, while `agentic-os-framework` remains the reusable kernel.
 
 Materialize that kernel with:
 

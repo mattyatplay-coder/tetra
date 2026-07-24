@@ -1,6 +1,6 @@
 ---
 name: implementation-general-canary
-description: Run a tiny Fugu Fable 5 implementation_general canary with exact file allowlisting.
+description: Run a tiny Tetra 5 implementation_general canary with exact file allowlisting.
 status: candidate
 model_eligibility: sonnet-fable5-or-opus
 ---

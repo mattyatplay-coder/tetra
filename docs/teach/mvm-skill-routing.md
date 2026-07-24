@@ -4,7 +4,7 @@ type: teach
 teach_type: recipe
 status: verified
 created: 2026-07-22
-repo: /Users/you/Claude_Fable_5/FuguFable5
+repo: /Users/you/Claude_Fable_5/Tetra
 slice_or_task: S101-mvm-model-routing
 task_type: model routing
 audience_model: small-local

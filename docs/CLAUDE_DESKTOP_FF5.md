@@ -50,7 +50,7 @@ The template starts with live execution disabled:
 Use this mode first. Ask Claude Desktop to call:
 
 ```text
-Use the fugufable5 MCP tools to run ff5_doctor, list lanes, show routes, and dry-run the model-registry-edit lane with model claude-sonnet. Do not call ff5_run_lane_live.
+Use the tetra MCP tools to run ff5_doctor, list lanes, show routes, and dry-run the model-registry-edit lane with model claude-sonnet. Do not call ff5_run_lane_live.
 ```
 
 Example dry-run arguments:
@@ -168,6 +168,6 @@ When a browser lane receives HTTP 200 but the page body stays on a loading or au
 
 - Keep `FF5_MCP_ALLOW_LIVE=0` for planning and review.
 - Use `ff5_dry_run_lane` before every live run.
-- Keep evidence directories under `/tmp`, `/private/tmp`, or `FuguFable5/tmp`.
+- Keep evidence directories under `/tmp`, `/private/tmp`, or `Tetra/tmp`.
 - Keep target repos under the configured `FF5_MCP_ALLOWED_TARGET_ROOTS`.
 - Do not add broad filesystem, git, or shell MCP servers to the same Desktop session when testing FF5 guardrails.

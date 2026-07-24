@@ -1,6 +1,6 @@
 # Workflow Artifact Schemas
 
-These schemas define the minimum machine-readable proof artifacts for FuguFable5 workflow runs.
+These schemas define the minimum machine-readable proof artifacts for Tetra workflow runs.
 
 Use them when a workflow gate applies:
 

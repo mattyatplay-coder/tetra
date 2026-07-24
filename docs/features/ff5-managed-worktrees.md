@@ -78,7 +78,7 @@ Example entry after the user chooses a new task:
 ./ff5 claude --target-repo /path/to/agentos-development \
   --slice-id S63-example --start-new \
   --user-decision "User chose a new task after reviewing unfinished sessions." \
-  --evidence-dir /path/to/FuguFable5/.ff5-evidence/S63-example --dry-run --json
+  --evidence-dir /path/to/Tetra/.ff5-evidence/S63-example --dry-run --json
 ```
 
 ## Troubleshooting

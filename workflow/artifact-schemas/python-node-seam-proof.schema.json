@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://fugufable5.local/workflow/artifact-schemas/python-node-seam-proof.schema.json",
-  "title": "FuguFable5 Python Node Seam Proof Artifact",
+  "$id": "https://tetra.local/workflow/artifact-schemas/python-node-seam-proof.schema.json",
+  "title": "Tetra Python Node Seam Proof Artifact",
   "type": "object",
   "additionalProperties": false,
   "required": [

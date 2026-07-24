@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://fugufable5.local/workflow/artifact-schemas/warning-ledger.schema.json",
-  "title": "FuguFable5 Warning Ledger Artifact",
+  "$id": "https://tetra.local/workflow/artifact-schemas/warning-ledger.schema.json",
+  "title": "Tetra Warning Ledger Artifact",
   "type": "object",
   "additionalProperties": false,
   "required": [

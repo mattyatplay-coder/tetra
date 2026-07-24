@@ -4,7 +4,7 @@ type: teach
 teach_type: recipe
 status: verified
 created: 2026-07-12
-repo: FuguFable5
+repo: Tetra
 slice_or_task: S61-ff5-governance-enforcement
 task_type: governed_product_build
 audience_model: coding-agent
@@ -49,7 +49,7 @@ not replace a feature-specific plan or task packet.
 
 ## Prerequisites
 
-1. The FF5 checkout exists at `/Users/you/Claude_Fable_5/FuguFable5`.
+1. The FF5 checkout exists at `/Users/you/Claude_Fable_5/Tetra`.
 2. The user has named an existing target repo, for example
    `/Users/you/agentos/agentos-development`.
 3. A slice ID and FF5-local evidence directory are chosen.
@@ -60,7 +60,7 @@ not replace a feature-specific plan or task packet.
 
 ## Governed Build Procedure
 
-1. Change directory to `/Users/you/Claude_Fable_5/FuguFable5`.
+1. Change directory to `/Users/you/Claude_Fable_5/Tetra`.
 2. Read `workflow/README.md`, `workflow/SESSION_CHECKLIST.md`, and
    `workflow/WORKFLOW_SOP.md`. Choose a lead persona before deep work.
 3. Run `./ff5 doctor` and preserve unrelated dirty-tree changes.

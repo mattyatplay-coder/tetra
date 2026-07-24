@@ -4,7 +4,7 @@ type: teach
 teach_type: recipe
 status: verified
 created: 2026-07-07
-repo: FuguFable5
+repo: Tetra
 slice_or_task: tiny-mechanical-demo
 task_type: tiny_mechanical
 audience_model: small-local

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://fugufable5.local/workflow/orchestrator/reward-ledger.schema.json",
-  "title": "FuguFable5 AutoResearch Reward Ledger Row",
+  "$id": "https://tetra.local/workflow/orchestrator/reward-ledger.schema.json",
+  "title": "Tetra AutoResearch Reward Ledger Row",
   "type": "object",
   "additionalProperties": false,
   "required": ["attempt", "metric", "status", "description"],

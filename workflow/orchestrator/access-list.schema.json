@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://fugufable5.local/workflow/orchestrator/access-list.schema.json",
-  "title": "FuguFable5 Conductor Access List",
+  "$id": "https://tetra.local/workflow/orchestrator/access-list.schema.json",
+  "title": "Tetra Conductor Access List",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "artifact_type", "generated_at", "not_sakana_fugu_runtime", "entries"],

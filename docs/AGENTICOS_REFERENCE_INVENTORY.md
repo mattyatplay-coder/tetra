@@ -4,7 +4,7 @@ Date: 2026-07-01
 
 Scope scanned:
 
-- `/Users/you/Claude_Fable_5/FuguFable5`
+- `/Users/you/Claude_Fable_5/Tetra`
 - `/Users/you/Claude_Fable_5/claude`
 - `/Users/you/Claude_Fable_5/agentic-os-review`
 - `/Volumes/Samsung.SSD.990.PRO.2TB/AgentOS Backups/Workspace`
@@ -16,7 +16,7 @@ This inventory separates confirmed live FF5 dependencies from older source-revie
 
 | Resource | Type | Evidence anchor | How it influenced FF5 | Status |
 |---|---|---|---|---|
-| `FuguFable5` | Runtime distribution repo | `README.md`, `framework.lock.json`, `configs/`, `harness/`, `workflow/` | Owns launcher, route policy, golden lanes, evidence validators, Teach/Learn workflow, local-model scorecards, MCP bridge. | Live |
+| `Tetra` | Runtime distribution repo | `README.md`, `framework.lock.json`, `configs/`, `harness/`, `workflow/` | Owns launcher, route policy, golden lanes, evidence validators, Teach/Learn workflow, local-model scorecards, MCP bridge. | Live |
 | `mattyatplay-coder/agentic-os-framework` | Upstream reusable kernel | `framework.lock.json` | Pinned upstream framework kernel mounted/generated at `.framework`; FF5 keeps runtime-specific policy. | Live dependency |
 | `Claude_Fable_5/claude` | Legacy/current framework workspace | `/Users/you/Claude_Fable_5/claude/CLAUDE.md` | Source for legacy routing, Claude Code/OpenCode setup, system prompts, hooks, memory bootstrap, OKF references, GStack text. | Source workspace |
 | `agentic-os-review` | Outside-review snapshot and evidence pack | `/Users/you/Claude_Fable_5/agentic-os-review` | Review-panel evidence, S26/S27/S29/S30 plans, reviewer questions, Fugu/Fable readiness artifacts. | Reference/evidence |
@@ -91,7 +91,7 @@ Route classes currently configured:
 
 | MCP/tool | Evidence anchor | Use |
 |---|---|---|
-| `ff5 mcp-server` / `fugufable5` | `README.md`, `configs/claude-desktop/ff5-mcp.example.json`, `workflow/scripts/ff5-mcp-server.mjs` | Guarded Claude Desktop bridge for doctor checks, route/lane inspection, dry-run/live lane execution, lane validation, product-loop validation, qualification aggregation, and guardrail canaries. |
+| `ff5 mcp-server` / `tetra` | `README.md`, `configs/claude-desktop/ff5-mcp.example.json`, `workflow/scripts/ff5-mcp-server.mjs` | Guarded Claude Desktop bridge for doctor checks, route/lane inspection, dry-run/live lane execution, lane validation, product-loop validation, qualification aggregation, and guardrail canaries. |
 
 ### Archived/Reference MCPs
 

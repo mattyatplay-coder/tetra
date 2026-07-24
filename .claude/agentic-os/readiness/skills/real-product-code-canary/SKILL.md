@@ -1,6 +1,6 @@
 ---
 name: real-product-code-canary
-description: Run a constrained Fugu Fable 5 real product-code canary with one code file, one test, exact allowlists, and rollback proof.
+description: Run a constrained Tetra 5 real product-code canary with one code file, one test, exact allowlists, and rollback proof.
 status: candidate
 model_eligibility: sonnet-fable5-or-opus
 ---

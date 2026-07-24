@@ -1,8 +1,8 @@
 # Local Executor Planning Contract (AgentOS / Fugu)
 
-**Scope note:** This applies only when using local/small models or the Fugu Fable 5 executor for AgentOS live-coding lanes. It is narrow and conditional.
+**Scope note:** This applies only when using local/small models or the Tetra 5 executor for AgentOS live-coding lanes. It is narrow and conditional.
 
-If your slice will use a local model, "Fugu Fable 5" local executor, or any AgentOS live-coding lane, the plan **should** include a `## Local Executor Task Packet` section.
+If your slice will use a local model, "Tetra 5" local executor, or any AgentOS live-coding lane, the plan **should** include a `## Local Executor Task Packet` section.
 
 > **Path resolution:** All `.claude/agentic-os/readiness/...` and `.claude/scripts/...` paths resolve against the **target repo** (e.g. agentos-development), not FF5. Do not scaffold them here.
 

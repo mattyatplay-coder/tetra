@@ -1,4 +1,4 @@
-# FuguFable5 (FF5) — Codex Control-Plane Instructions
+# Tetra (FF5) — Codex Control-Plane Instructions
 
 FF5 is where coding tasks **start**. Product code gets **built** in a separate target repo.
 

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "description": "Fugu per-stage model routing (the 'fugu' in FuguFable5): which model + effort runs each workflow stage. Consumed by ./ff5 advise and the advisor skill. CEO-approved defaults 2026-07-17; stages the CEO did not name are marked specified_by=default and may be tuned.",
+  "description": "Fugu per-stage model routing (the 'fugu' in Tetra): which model + effort runs each workflow stage. Consumed by ./ff5 advise and the advisor skill. CEO-approved defaults 2026-07-17; stages the CEO did not name are marked specified_by=default and may be tuned.",
   "session_model_allowlist": [
     "claude-opus",
     "claude-sonnet-5",

@@ -1,7 +1,7 @@
 # Local Executor Planning Contract
 
 Referenced from `5_PLAN/plan` Step 2.5. Narrow and conditional: apply only when
-the slice uses a local model, small model, "Fugu Fable 5" local executor, or a
+the slice uses a local model, small model, "Tetra 5" local executor, or a
 AgentOS live-coding lane. Most plans never need this file.
 
 If the slice will use any of those, the plan must include a

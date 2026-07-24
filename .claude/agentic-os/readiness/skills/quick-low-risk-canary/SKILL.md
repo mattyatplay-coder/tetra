@@ -1,6 +1,6 @@
 ---
 name: quick-low-risk-canary
-description: Run a tiny Fugu Fable 5 quick_low_risk docs or housekeeping canary from a validated task packet.
+description: Run a tiny Tetra 5 quick_low_risk docs or housekeeping canary from a validated task packet.
 status: candidate
 model_eligibility: haiku-or-stronger
 ---
