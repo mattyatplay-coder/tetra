@@ -74,7 +74,7 @@ reports a verdict.
 
    ```bash
    .framework/scripts/post-promote-canary.sh \
-     --url https://api.agentos.studio \
+     --url https://api.example.com \
      --expect-commit "$(git rev-parse HEAD)" \
      --sse-id <a real videoEditor jobId>      # optional but recommended
    ```

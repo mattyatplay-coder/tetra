@@ -40,7 +40,7 @@ back structured annotations with selectors, viewports, and notes.
   ```
 - `chrome-devtools` MCP connected (used for console-error delta check —
   one of the kill criteria from the S18 plan-review).
-- User has the target page open in Chrome (agentos.studio,
+- User has the target page open in Chrome (example.com,
   localhost:3000, etc.).
 
 ## Recipe

@@ -30,7 +30,7 @@ Do NOT use deepsec for:
 
 ## When to use DAST (Playwright MCP)
 
-- Header/CSP audit of a deployed route — `agentos.studio/projects/<id>/...`.
+- Header/CSP audit of a deployed route — `example.com/projects/<id>/...`.
 - Cookie security check (Secure, HttpOnly, SameSite).
 - Auth-flow probes: invalid creds, expired tokens, post-logout access, idle
   timeout, session fixation.

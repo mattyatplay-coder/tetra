@@ -26,7 +26,7 @@ Don't use for:
   — should show `playwright: ... ✓ Connected`. Install via:
   `claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest`.
 - **A running frontend** (local: `npm run dev:frontend` at port 3000;
-  remote: `agentos.studio`).
+  remote: `example.com`).
 - **Test account creds** in `backend/.env` (TEST_ACCOUNT_EMAIL +
   TEST_ACCOUNT_PASSWORD) if any target routes require auth.
 - **(Optional) Baseline screenshots** in
