@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Generated / transient
+*.log
+.tmp/
+*.tmp
+
+# Python bytecode cache
+__pycache__/
+*.pyc
+
+# Hook-generated session state (per-machine, not history)
+SESSION.md

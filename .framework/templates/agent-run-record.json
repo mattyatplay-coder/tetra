@@ -1,0 +1,16 @@
+{
+  "ts": "<iso8601>",
+  "agent": "<agent-name>",
+  "skill": "<skill-name>",
+  "slice_id": "<slice-id>",
+  "verdict": "<verdict>",
+  "citation_status": "verified|failed|not_checked|not_applicable",
+  "findings": 0,
+  "accepted": 0,
+  "rejected": 0,
+  "unverified": 0,
+  "files_read": 0,
+  "raw_docs_read": 0,
+  "memory_search": false,
+  "notes": "<short note, no transcript>"
+}

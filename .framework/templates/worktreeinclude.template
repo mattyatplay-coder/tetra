@@ -1,0 +1,5 @@
+# .worktreeinclude — gitignore-syntax list of untracked files to copy into new worktrees.
+# Pillar 9. Copied into each repo by install.sh.
+.env
+.env.*
+local-services

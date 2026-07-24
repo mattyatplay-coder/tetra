@@ -1,0 +1,5 @@
+# Additions for repos installed under the AgentOS framework.
+.framework/scripts/.cache/
+.gsd/runtime/
+.bg-shell/
+.claude/settings.local.json

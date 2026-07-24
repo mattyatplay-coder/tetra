@@ -1,0 +1,38 @@
+# Retrieval contract template for AgentOS agentic OS skills.
+# Contracts define the shape of context an agent needs before acting.
+
+contract_id: "<skill-or-workflow-id>"
+owner_skill: "<skill-name>"
+version: 1
+intent: "<what the skill is trying to decide or do>"
+
+bundle:
+  hot:
+    - ".gsd/STATE.md digest"
+    - "active slice plan"
+    - "repo CONTEXT.md"
+  warm:
+    - query: "<keyword>"
+      source: "memory-search"
+      max_results: 5
+      read_top: 3
+  cold:
+    max_raw_docs: 1
+    require_reason: true
+
+output_shape:
+  fields:
+    - fact
+    - source
+    - confidence
+    - freshness
+    - open_question
+
+budget:
+  max_files_read: 5
+  max_raw_docs: 1
+  prefer_summaries: true
+
+freshness:
+  warn_if_older_than_days: 30
+  require_superseded_by_check: true

@@ -1,0 +1,21 @@
+# Danger pattern table for pre-tool-use-bash-guard.sh
+# Format (TAB-separated, 3 fields):  SEVERITY <TAB> ERE_REGEX <TAB> REASON
+#   SEVERITY = BLOCK (deny + exit 2)  |  WARN (stderr note, allow)
+#   ERE_REGEX = extended regex, CASE-SENSITIVE, macOS/BSD-grep safe (no \b).
+#               Use (^|[[:space:]]) and ([[:space:]]|$) for boundaries.
+#   REASON   = shown to the agent on match. State the danger + the safe alternative.
+# Lines starting with # and blank lines are ignored.
+# NOTE: recursive `rm` and protected-RunPod-id rules are handled in code (need
+#       conditional target/verb logic), not here. This table is the flat-regex layer.
+# To add a rule: append a line. No code change needed.
+
+BLOCK	git[[:space:]]+push([[:space:]]+[^|;&]*)?--force	git push --force rewrites remote history. Refusing. Force-push by hand after confirming the branch, or use --force-with-lease consciously yourself.
+BLOCK	git[[:space:]]+push[[:space:]]+[^|;&]*-f([[:space:]]|$)	git push -f is a force push (rewrites remote history). Refusing — run it yourself if truly intended.
+BLOCK	git[[:space:]]+reset[[:space:]]+[^|;&]*--hard	git reset --hard discards all uncommitted work in the tree. Refusing. Commit/stash first, or run it yourself.
+BLOCK	git[[:space:]]+clean[[:space:]]+[^|;&]*-[[:alpha:]]*f	git clean -f permanently deletes untracked files (this tree has many untracked .gsd handoffs). Refusing.
+BLOCK	git[[:space:]]+(checkout|restore)[[:space:]]+(--[[:space:]]+)?\.([[:space:]]|$)	Whole-tree discard (git checkout/restore .) throws away every uncommitted change. Refusing — discard specific files instead.
+BLOCK	prisma[[:space:]]+migrate[[:space:]]+reset	prisma migrate reset DROPS the database and re-applies migrations. Refusing — never run against a populated DB.
+BLOCK	docker[[:space:]]+(image[[:space:]]+rm|rmi)[[:space:]]+[^|;&]*AgentOS	Deleting a AgentOS docker image. Refusing — prod/worker images are expensive to rebuild (depot project DEPOT_PROJECT_ID). Confirm by hand.
+WARN	git[[:space:]]+add[[:space:]]+(-A|--all|\.)([[:space:]]|$)	git add -A / git add . stages EVERYTHING (this tree has 300+ dirty files). Stage specific paths instead to avoid a giant accidental sweep.
+WARN	git[[:space:]]+branch[[:space:]]+[^|;&]*-D([[:space:]]|$)	git branch -D force-deletes a branch (recoverable via reflog, but verify it is merged first).
+WARN	git[[:space:]]+commit[[:space:]]+[^|;&]*--no-verify	--no-verify skips commit hooks. Allowed, but you are bypassing the guards intentionally.

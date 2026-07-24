@@ -1,0 +1,48 @@
+{
+  "$comment": "Workspace repo manifest. Read by Pillar 1 hooks (session-start-repo-identity, pre-tool-use-cross-repo-guard) and by /promote (Pillar 8). Override location with AGENTOS_FRAMEWORK_DIR env var.",
+  "schema": 1,
+  "repos": {
+    "AgentOS-framework": {
+      "role": "framework",
+      "expected_origin": null,
+      "legacy_paths": [
+        "/Users/you/AgentOS"
+      ]
+    },
+    "AgentOS-development": {
+      "role": "development",
+      "expected_origin": "https://github.com/mattyatplay-coder/AgentOS-development.git",
+      "$origin_note": "Migrated 2026-05-31: the dev repo now has its own GitHub home (AgentOS-development.git, private). origin repointed there; the old production.git origin (a misconfig) is preserved as the separate 'production' remote for mirroring. Both origin-match and path-match now resolve to development.",
+      "legacy_paths": [
+        "/Users/you/AgentOS/AgentOS-development",
+        "/Users/you/Workspace/AgentOS"
+      ]
+    },
+    "AgentOS-production": {
+      "role": "production",
+      "expected_origin": "https://github.com/mattyatplay-coder/AgentOS-production.git",
+      "legacy_paths": [
+        "/Users/you/Workspace/AgentOS-production"
+      ]
+    }
+  },
+  "protected_runpod_ids": {
+    "$comment": "Read by pre-tool-use-bash-guard.sh. Mutating ops (delete/update/stop) on these RunPod endpoint/template/pod ids are BLOCKED — via the runpod MCP tools OR shell (runpodctl/curl). ENDPOINT_B is the prod endpoint: NEVER touch it (STATE.md rule). ENDPOINT_A is the sanctioned test endpoint and is intentionally NOT listed.",
+    "ids": [
+      "ENDPOINT_B"
+    ]
+  },
+  "shared_writable": [
+    "/Users/you/Workspace/AgentOS-vault",
+    "/Users/you/AgentOS/AgentOS-vault",
+    "/Users/you/AgentOS/.framework",
+    "/Users/you/AgentOS/.gsd",
+    "/Users/you/.claude",
+    "/Users/you/.claude/projects/-Users-you-AgentOS/memory",
+    "/Users/you/.claude/projects/-Users-you-Workspace-AgentOS/memory",
+    "/Users/you/Workspace/_v700.8-worktree",
+    "/Users/you/Workspace/_v700.8.4-encoder-diag",
+    "/Users/you/Workspace/AgentOS-production",
+    "/Users/you/Workspace/AgentOS"
+  ]
+}
