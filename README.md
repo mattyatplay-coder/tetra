@@ -1,6 +1,6 @@
-# FuguFable5
+# 
 
-FuguFable5 is the operational agentic OS distribution for this workspace. It should use `agentic-os-framework` as the reusable kernel, while keeping model routing, local harnesses, workflow gates, Teach artifacts, and readiness evidence in this repo.
+Tetra is the operational agentic OS distribution for this workspace. It should use `agentic-os-framework` as the reusable kernel, while keeping model routing, local harnesses, workflow gates, Teach artifacts, and readiness evidence in this repo.
 
 ## Repo Boundary
 
@@ -32,7 +32,7 @@ This repo should not own:
 - templates;
 - generic workflow docs.
 
-FuguFable5 can depend on those pieces, pin the version in `framework.lock.json`, and add the runtime-specific policy needed for local and cloud model orchestration.
+Tetra can depend on those pieces, pin the version in `framework.lock.json`, and add the runtime-specific policy needed for local and cloud model orchestration.
 
 ## Current Workflow Entry
 
